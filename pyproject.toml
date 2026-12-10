@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "GenToka conditional diffusion for multimodal tokamak data"
 readme = "README.md"
 requires-python = ">=3.11"
-license-files = ["LICENSE.md"]
+license = "Apache-2.0 AND LicenseRef-OpenMDW-1.0"
+license-files = ["LICENSE.md", "third_party/tokamark/LICENSE.md"]
 
 classifiers = [
   "Programming Language :: Python :: 3",

@@ -1,4 +1,8 @@
-# GenToka
+# A Generative Foundation Model for Multimodal Tokamak Tasks
+
+### Official PyTorch implementation of GenToka
+
+[![arXiv:2611.08153](https://img.shields.io/badge/arXiv-2611.08153-b31b1b.svg)](https://arxiv.org/abs/2611.08153)
 
 GenToka is a multimodal conditional diffusion model for discharge data from MAST (Mega Ampere Spherical Tokamak). This repository provides code for pretraining, downstream training, and evaluation across 20 tasks, including equilibrium reconstruction, diagnostic signal prediction, actuator voltage inference, and disruption risk prediction.
 
@@ -95,6 +99,8 @@ Group 5 requires alignment of measured plasma responses with actuator voltages b
 | [paper_assets](paper_assets/) | Task-specific coefficient indices, diffusion output normalization statistics, and disruption labels |
 | [third_party/tokamark](third_party/tokamark/) | TokaMark data loading, benchmark tasks, and metric implementations |
 
-From the repository root, run `python -m unittest discover -s tests` to check the integrity of coefficient files, training recipes, checkpoint selection, and window-level risk metrics. See the [license](LICENSE.md) and [data guide](DATA.md) for licensing and third-party component information.
+From the repository root, run `python -m unittest discover -s tests` to check the integrity of coefficient files, training recipes, checkpoint selection, and window-level risk metrics.
 
-The multimodal Transformer software components include contributions from IBM Research.
+## License
+
+GenToka is licensed under the [Apache License 2.0](LICENSE.md). The multimodal Transformer components contributed by IBM Research and the bundled TokaMark software retain their [OpenMDW-1.0 license](third_party/tokamark/LICENSE.md). See the [data guide](DATA.md) for dataset licenses and attribution.
