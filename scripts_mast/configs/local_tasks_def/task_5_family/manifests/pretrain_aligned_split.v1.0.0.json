@@ -1,0 +1,35 @@
+{
+  "artifact_id": "task5_family.pretrain_aligned_split",
+  "artifact_revision": "1.0.0",
+  "manifest": {
+    "counts": {
+      "test": 1110,
+      "train": 8963,
+      "val": 1115
+    },
+    "format": "numpy_pickled_mapping",
+    "ordered_resolved_shot_ids_sha256": "70cbad8f3e70e16e4e81bc747b8c2440358be4e83485d0c4a6c47006de5acc72",
+    "path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.npy",
+    "sha256": "70288e0980621226a14c837d99b9cf082e90ecd54a77cbfffcaa8ed9ab65e553"
+  },
+  "rules": {
+    "missing_or_hash_mismatched_manifest": "reject",
+    "runtime_regeneration": "forbidden",
+    "shot_ids_are_positive": true,
+    "splits_are_pairwise_disjoint": true,
+    "within_split_unique": true
+  },
+  "schema": "gentoka.inverse_control.frozen_split_protocol/v1",
+  "source_split": {
+    "columns": {
+      "test": "test",
+      "train": "train",
+      "val": "val"
+    },
+    "ordered_rows_preserved": true,
+    "path": "third_party/tokamark/src/tokamark/metadata/TokaMark_data_splits.csv",
+    "sha256": "d8e63b3bfba50f9292ed307e2afa0eb0ec2dfac861ceaa649c114999a9b8ef60",
+    "unassigned_shot_count": 385,
+    "unassigned_shots_in_manifest": false
+  }
+}

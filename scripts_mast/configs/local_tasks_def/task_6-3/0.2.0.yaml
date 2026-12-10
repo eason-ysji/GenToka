@@ -1,0 +1,60 @@
+# Task 6-3 v0.2.0: Ip-only Soft-TTD disruption-risk prediction.
+
+task_name: task_6-3
+task_type: disruption_prediction
+
+sources_and_signals:
+  input_name: &input_keys
+    - [summary, ip]
+  actuator_name: []
+  output_name: &output_keys
+    - [derived, disruption_soft_ttd]
+
+task_window_segmenter:
+  input_keys: *input_keys
+  actuator_keys: []
+  output_keys: *output_keys
+  input_length: 0.100
+  output_length: 0.001
+  delta: 0.0
+
+stride_window: 0.010
+
+disruption_prediction:
+  schema: gentoka.disruption_prediction.task_definition/v1
+  task:
+    id: task_6-3
+    revision: 0.2.0
+    family: task_6
+    variant: ip_only
+  time:
+    anchor_signal: [summary, ip]
+    history_s: 0.100
+    cadence_s: 0.010
+    history_interval: left_closed_right_open
+  target:
+    kind: soft_ttd
+    safe_s: 0.100
+    urgent_s: 0.010
+    midpoint_s: 0.0525
+    scale_s: 0.015
+    non_disruptive_value: 0.0
+    post_disruption_windows: reject
+  training:
+    window_selection: frozen_balanced_soft_ttd_v1
+  output:
+    signal: [derived, disruption_soft_ttd]
+    canonical_name: derived-disruption_soft_ttd
+    representation: scalar
+    normalization: identity
+    value_range: [0.0, 1.0]
+  data_protocol:
+    path: scripts_mast/configs/local_tasks_def/task_6_family/manifests/pretrain_aligned_valid_split.v0.2.0.json
+    sha256: 9948400e5080c08f088afb6f99a22d455abd16e9dd68f8855ee89d4f47d90403
+  evaluation:
+    label_threshold: 0.5
+    target_shot_fpr: 0.05
+    warning_min_s: 0.010
+    warning_max_s: 0.100
+    score_comparator: ge
+    min_consecutive_windows: 1

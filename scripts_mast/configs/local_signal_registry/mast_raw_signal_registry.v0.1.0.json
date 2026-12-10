@@ -1,0 +1,77 @@
+{
+  "artifact_id": "mast.raw_signal_registry",
+  "artifact_revision": "0.1.0",
+  "schema": "gentoka.mast.raw_signal_registry/v1",
+  "signals": {
+    "gas_injection-valve_target_voltage": {
+      "accepted_component_ids": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "axis_id": "gas_injection.logical_group_g1_g12",
+      "canonicalization": {
+        "kind": "regex_capture",
+        "pattern": "^/?XDC(?:_|/)GAS(?:_|/)T(?:_|/)G([1-9]|1[0-2])$",
+        "template": "G{0}"
+      },
+      "component_coordinate": "target_valve_channel",
+      "mismatch_policy": "mark_absent",
+      "raw_values_shape": [
+        12
+      ],
+      "sample_period_s": 0.00025,
+      "signal": "valve_target_voltage",
+      "source": "gas_injection",
+      "stats_ref": {
+        "path": "scripts_mast/configs/local_signal_registry/gas_valve_component_stats.v0.1.0.json",
+        "sha256": "22b7e1ecfe98bf5487c9729e680b6ca6a184e1c998594f6a227985b12d5d0c7f",
+        "signal_key": "gas_injection-valve_target_voltage"
+      }
+    },
+    "gas_injection-valve_voltage": {
+      "accepted_component_ids": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "axis_id": "gas_injection.logical_group_g1_g12",
+      "canonicalization": {
+        "kind": "regex_capture",
+        "pattern": "^/?XDC(?:_|/)GAS(?:_|/)F(?:_|/)G([1-9]|1[0-2])$",
+        "template": "G{0}"
+      },
+      "component_coordinate": "valve_channel",
+      "mismatch_policy": "mark_absent",
+      "raw_values_shape": [
+        12
+      ],
+      "sample_period_s": 0.00025,
+      "signal": "valve_voltage",
+      "source": "gas_injection",
+      "stats_ref": {
+        "path": "scripts_mast/configs/local_signal_registry/gas_valve_component_stats.v0.1.0.json",
+        "sha256": "22b7e1ecfe98bf5487c9729e680b6ca6a184e1c998594f6a227985b12d5d0c7f",
+        "signal_key": "gas_injection-valve_voltage"
+      }
+    }
+  }
+}

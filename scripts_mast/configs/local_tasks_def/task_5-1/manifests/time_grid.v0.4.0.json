@@ -1,0 +1,138 @@
+{
+  "anchor": {
+    "name": "t_cut",
+    "status": "confirmed"
+  },
+  "artifact_id": "task5_1.time_grid",
+  "artifact_revision": "0.4.0",
+  "candidate_cut_grid": {
+    "origin_s": 0,
+    "origin_status": "provisional",
+    "stride_s": 0.001,
+    "stride_ticks": 1000
+  },
+  "canonical_tick": {
+    "identity_fields": [
+      "shot_id",
+      "t_cut_tick"
+    ],
+    "integer_type": "signed_int64",
+    "seconds_formula": "tick / tick_hz",
+    "tick_hz": 1000000,
+    "tick_period_s": 0.000001
+  },
+  "causal_delay": {
+    "goal_delay_s": 0,
+    "goal_delay_ticks": 0,
+    "physical_optimality_status": "open",
+    "selection_by_inverse_model_score_allowed": false,
+    "status": "provisional",
+    "target_delay_s": 0,
+    "target_delay_ticks": 0
+  },
+  "interval_convention": "left_closed_right_open",
+  "normative": true,
+  "sampling": {
+    "alignment": "nearest",
+    "boundary": "pad_missing",
+    "binding_overrides": {
+      "goal.equilibrium_lcfs_r": {
+        "source_dt_s": 0.005,
+        "tolerance_s": 0.0025
+      },
+      "goal.equilibrium_lcfs_z": {
+        "source_dt_s": 0.005,
+        "tolerance_s": 0.0025
+      }
+    },
+    "default_source_dt_s": 0.00025,
+    "default_tolerance_s": 0.000125,
+    "missing_or_outside_tolerance_behavior": "observed_false_and_nan_value",
+    "tolerance_rule": "one_half_of_the_declared_source_sample_period",
+    "tolerance_status": "provisional_frozen"
+  },
+  "schema": "gentoka.inverse_control.time_grid/v1",
+  "signal_sample_periods": {
+    "equilibrium": {
+      "dt_s": 0.005,
+      "dt_status": "confirmed",
+      "dt_ticks": 5000,
+      "signals": [
+        "equilibrium-lcfs_r",
+        "equilibrium-lcfs_z"
+      ]
+    },
+    "magnetics_0p02ms": {
+      "dt_s": 0.00002,
+      "dt_status": "confirmed",
+      "dt_ticks": 20,
+      "signals": [
+        "magnetics-b_field_tor_probe_saddle_voltage"
+      ]
+    },
+    "magnetics_0p2ms": {
+      "dt_s": 0.0002,
+      "dt_status": "confirmed",
+      "dt_ticks": 200,
+      "signals": [
+        "magnetics-b_field_pol_probe_ccbv_field",
+        "magnetics-b_field_pol_probe_obr_field",
+        "magnetics-b_field_pol_probe_obv_field",
+        "magnetics-flux_loop_flux"
+      ]
+    },
+    "pf_and_summary": {
+      "dt_s": 0.00025,
+      "dt_status": "confirmed",
+      "dt_ticks": 250,
+      "signals": [
+        "pf_active-coil_current",
+        "pf_active-coil_voltage",
+        "pf_active-solenoid_current",
+        "summary-ip",
+        "summary-power_nbi"
+      ]
+    }
+  },
+  "slot_windows": {
+    "control_history": {
+      "end_s": 0,
+      "end_tick": 0,
+      "start_s": -0.005,
+      "start_tick": -5000,
+      "status": "provisional"
+    },
+    "control_target": {
+      "end_s": 0.025,
+      "end_tick": 25000,
+      "start_s": 0,
+      "start_tick": 0,
+      "status": "provisional"
+    },
+    "goal": {
+      "end_s": 0.025,
+      "end_tick": 25000,
+      "start_s": 0,
+      "start_tick": 0,
+      "status": "provisional"
+    },
+    "state_history": {
+      "end_s": 0,
+      "end_tick": 0,
+      "start_s": -0.005,
+      "start_tick": -5000,
+      "status": "provisional"
+    }
+  },
+  "status": "provisional_frozen",
+  "status_vocabulary": [
+    "confirmed",
+    "provisional",
+    "provisional_frozen",
+    "open"
+  ],
+  "task": {
+    "revision": "0.4.0",
+    "task_id": "task_5-1"
+  }
+}

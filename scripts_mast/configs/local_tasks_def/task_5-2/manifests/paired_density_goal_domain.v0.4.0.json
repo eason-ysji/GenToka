@@ -1,0 +1,62 @@
+{
+  "artifact_id": "task5_2.paired_density_goal_domain",
+  "artifact_revision": "0.4.0",
+  "contract_status": "density_to_fuelling_command_definition",
+  "goal_bindings": [
+    "goal.thomson_scattering_n_e"
+  ],
+  "goal_operator": "trajectory",
+  "goal_source": "same_shot_paired_observed_future",
+  "goal_window_s": [
+    0,
+    0.05
+  ],
+  "goal_semantics": "paired_observed",
+  "availability_gate": {
+    "metric": "component_time_valid_fraction",
+    "minimum": 0.1,
+    "semantic_layout": [
+      120,
+      10
+    ],
+    "full_layout_completeness_required": false,
+    "mask_source": "observed_and_binding_quality",
+    "status": "evidence_frozen"
+  },
+  "normative": true,
+  "out_of_domain_behavior": "reject",
+  "reachability_scope": "paired_observed_support",
+  "schema": "gentoka.inverse_control.paired_observed_domain/v1",
+  "status": "provisional_frozen",
+  "task": {
+    "revision": "0.4.0",
+    "task_id": "task_5-2"
+  },
+  "evidence": {
+    "binding_quality_rules": {
+      "artifact_id": "task5_2.binding_quality_rules",
+      "version": "0.4.0",
+      "sha256": "f515bab836ec18e1596316fbcf69254c2ec550dfbbec11e282b82bbce62a39cc"
+    },
+    "gas_command_cohort_audit": {
+      "artifact_id": "task5_2.gas_command_cohort_audit",
+      "version": "0.2.0",
+      "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/gas_command_cohort_audit.v0.2.0.json",
+      "sha256": "94a88fc7d13cb8aeda6f1376e8b68ab8bd04025f35b6d36bd5a35bf544e1b8a3",
+      "future_ne_valid_fraction_at_least_0p10_windows": 2200927,
+      "audited_joint_raw_finite_upper_bound_windows": 2247021,
+      "audited_shots": 7568
+    },
+    "pretrain_aligned_split": {
+      "protocol_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.json",
+      "protocol_sha256": "c9b042fe476f437e1328222943e8cd42c682fa22a9163bcd70668ec1155b56c5"
+    }
+  },
+  "unsupported_claims": [
+    "complete_120_by_10_density_profile_is_required",
+    "arbitrary_user_density_profile_reachability",
+    "density_profile_to_valve_command_causal_identifiability",
+    "closed_loop_density_control",
+    "hardware_safe_fuelling_command"
+  ]
+}

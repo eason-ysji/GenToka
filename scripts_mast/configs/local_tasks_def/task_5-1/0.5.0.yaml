@@ -1,0 +1,587 @@
+# Task 5-1 revision 0.5.0: physically scoped voltage-only inverse contract.
+#
+# Condition:
+#   required core = past PF-command history + paired future P1/P2/P4/P5-aligned
+#                   circuit/plasma-current state
+#   optional      = past NBI coupled-power context + paired future LCFS r/z
+# Target:
+#   future P1/P2/P4/P5 PF voltage fpcommand traces only
+#
+# P3 current remains history state but is excluded from the future circuit goal
+# because no P3 voltage exists in the generated four-channel action. LCFS is
+# paired-observed optional context; no arbitrary-reference, axis-z, hardware,
+# causal-control, safety or deployment claim is made. No model/training
+# setting is part of this definition. Revision 0.5 freezes the pretrain-aligned
+# cohort, Task-5-only PF divergence exclusions, and train-only finite statistics.
+
+task_name: task_5-1
+task_type: inverse_control
+
+inverse_control:
+  schema: gentoka.inverse_control.task_definition/v2
+  task:
+    id: task_5-1
+    revision: 0.5.0
+    family: inverse_control
+    parent_tasks:
+      - task_id: task_2-1
+        revision: null
+        config_sha256: d964691f2377bab780f38ba081b8c972b95be7df73c74f0f21105ccfbd381b30
+      - task_id: task_2-2
+        revision: null
+        config_sha256: 07e96d79b83677131fc9fbce3c03f011756f3abccf53bfec5eef574792915ed9
+
+  time:
+    anchor: t_cut
+    interval_convention: left_closed_right_open
+    tick_hz: 1000000
+    candidate_stride_s: 0.001
+    time_grid_ref:
+      artifact_id: task5_1.time_grid
+      version: 0.4.0
+      sha256: d221679ebd690a46fad63c8535508e6035a2fdc2e7f5b414474bcec201b2eb03
+    windows:
+      state_history: {start_s: -0.005, end_s: 0.000}
+      control_history: {start_s: -0.005, end_s: 0.000}
+      goal: {start_s: 0.000, end_s: 0.025}
+      control_target: {start_s: 0.000, end_s: 0.025}
+    sampling:
+      alignment: nearest
+      tolerance_s: 0.000125
+      boundary: pad_missing
+    group_overrides: {}
+
+  masks:
+    granularity: component_time
+    observed_mask_source: presence_and_alignment
+    quality_mask_source: binding_quality_rule
+    presence_alignment_separate: true
+    condition_requires: [observed, quality]
+    supervision_requires: [observed, quality, generation]
+    condition_generation_disjoint: true
+    inference_generation_requires_observed: false
+
+  bindings:
+    state_history:
+      - binding_id: state.magnetics_flux_loop_flux
+        signal: {source: magnetics, name: flux_loop_flux}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector:
+          axis: flux_loop_channel
+          components:
+            - AMB_FL/CC03
+            - AMB_FL/CC04
+            - AMB_FL/CC05
+            - AMB_FL/CC07
+            - AMB_FL/CC09
+            - AMB_FL/P3L/4
+            - AMB_FL/P3U/1
+            - AMB_FL/P3U/4
+            - AMB_FL/P4L/1
+            - AMB_FL/P4L/4
+            - AMB_FL/P4U/4
+            - AMB_FL/P5L/1
+            - AMB_FL/P5L/4
+            - AMB_FL/P5U/1
+            - AMB_FL/P6L/1
+          catalog_ref: &component_catalog
+            artifact_id: task5_1.component_axis_catalog
+            version: 0.4.0
+            sha256: 5b4d99b96987cf3b90e32583c80ab0673af6c006b4e5c80b91518c8fd0a00928
+          evidence_ref: *component_catalog
+        axis_selector: null
+        value_space: {native_units: Wb, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: &quality_rules
+          artifact_id: task5_1.binding_quality_rules
+          version: 0.5.0
+          sha256: b4911276f81d264d901156e718cb0d776fc987df6357f95744312bc68389a95f
+
+      - binding_id: state.magnetics_b_field_pol_probe_ccbv_field
+        signal: {source: magnetics, name: b_field_pol_probe_ccbv_field}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector:
+          axis: b_field_pol_probe_ccbv_channel
+          components:
+            - AMB_CCBV01
+            - AMB_CCBV02
+            - AMB_CCBV03
+            - AMB_CCBV04
+            - AMB_CCBV05
+            - AMB_CCBV06
+            - AMB_CCBV07
+            - AMB_CCBV08
+            - AMB_CCBV09
+            - AMB_CCBV10
+            - AMB_CCBV11
+            - AMB_CCBV12
+            - AMB_CCBV13
+            - AMB_CCBV14
+            - AMB_CCBV15
+            - AMB_CCBV16
+            - AMB_CCBV17
+            - AMB_CCBV18
+            - AMB_CCBV19
+            - AMB_CCBV20
+            - AMB_CCBV21
+            - AMB_CCBV22
+            - AMB_CCBV23
+            - AMB_CCBV24
+            - AMB_CCBV25
+            - AMB_CCBV26
+            - AMB_CCBV27
+            - AMB_CCBV28
+            - AMB_CCBV29
+            - AMB_CCBV30
+            - AMB_CCBV31
+            - AMB_CCBV32
+            - AMB_CCBV33
+            - AMB_CCBV34
+            - AMB_CCBV35
+            - AMB_CCBV36
+            - AMB_CCBV37
+            - AMB_CCBV38
+            - AMB_CCBV39
+            - AMB_CCBV40
+          catalog_ref: *component_catalog
+          evidence_ref: *component_catalog
+        axis_selector: null
+        value_space: {native_units: T, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.magnetics_b_field_pol_probe_obr_field
+        signal: {source: magnetics, name: b_field_pol_probe_obr_field}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector:
+          axis: b_field_pol_probe_obr_channel
+          components:
+            - AMB_OBR01
+            - AMB_OBR02
+            - AMB_OBR03
+            - AMB_OBR04
+            - AMB_OBR05
+            - AMB_OBR06
+            - AMB_OBR07
+            - AMB_OBR08
+            - AMB_OBR09
+            - AMB_OBR10
+            - AMB_OBR11
+            - AMB_OBR12
+            - AMB_OBR13
+            - AMB_OBR14
+            - AMB_OBR15
+            - AMB_OBR16
+            - AMB_OBR17
+            - AMB_OBR18
+          catalog_ref: *component_catalog
+          evidence_ref: *component_catalog
+        axis_selector: null
+        value_space: {native_units: T, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.magnetics_b_field_pol_probe_obv_field
+        signal: {source: magnetics, name: b_field_pol_probe_obv_field}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector:
+          axis: b_field_pol_probe_obv_channel
+          components:
+            - AMB_OBV01
+            - AMB_OBV02
+            - AMB_OBV03
+            - AMB_OBV04
+            - AMB_OBV05
+            - AMB_OBV06
+            - AMB_OBV07
+            - AMB_OBV08
+            - AMB_OBV09
+            - AMB_OBV10
+            - AMB_OBV11
+            - AMB_OBV12
+            - AMB_OBV13
+            - AMB_OBV14
+            - AMB_OBV15
+            - AMB_OBV16
+            - AMB_OBV17
+            - AMB_OBV18
+          catalog_ref: *component_catalog
+          evidence_ref: *component_catalog
+        axis_selector: null
+        value_space: {native_units: T, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.magnetics_b_field_tor_probe_saddle_voltage
+        signal: {source: magnetics, name: b_field_tor_probe_saddle_voltage}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector:
+          axis: b_field_tor_probe_saddle_voltage_channel
+          components:
+            - XMB_SAD/OUT/M01
+            - XMB_SAD/OUT/M02
+            - XMB_SAD/OUT/M03
+            - XMB_SAD/OUT/M04
+            - XMB_SAD/OUT/M05
+            - XMB_SAD/OUT/M06
+            - XMB_SAD/OUT/M07
+            - XMB_SAD/OUT/M08
+            - XMB_SAD/OUT/M09
+            - XMB_SAD/OUT/M10
+            - XMB_SAD/OUT/M11
+            - XMB_SAD/OUT/M12
+          catalog_ref: *component_catalog
+          evidence_ref: *component_catalog
+        axis_selector: null
+        value_space: {native_units: unknown, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.pf_active_coil_current
+        signal: {source: pf_active, name: coil_current}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector: &pf_current_selector
+          axis: physical_component
+          components:
+            - AMC_P2IL FEED CURRENT
+            - AMC_P2IU FEED CURRENT
+            - AMC_P2OL FEED CURRENT
+            - AMC_P2OU FEED CURRENT
+            - AMC_P3L FEED CURRENT
+            - AMC_P3U FEED CURRENT
+            - AMC_P4L FEED CURRENT
+            - AMC_P4U FEED CURRENT
+            - AMC_P5L FEED CURRENT
+            - AMC_P5U FEED CURRENT
+          catalog_ref: *component_catalog
+          evidence_ref: &pf_evidence
+            artifact_id: task5_1.pf_relation_evidence
+            version: 0.4.0
+            sha256: 3dbb5b8e2cab585d0f2e2a09af82573670a49fa7ca810111f66e32ebcae21536
+        axis_selector: null
+        value_space: {native_units: A, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.pf_active_solenoid_current
+        signal: {source: pf_active, name: solenoid_current}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: A, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.summary_ip
+        signal: {source: summary, name: ip}
+        group: forward_input_history
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: A, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+    control_history:
+      - binding_id: history.pf_active_coil_voltage
+        signal: {source: pf_active, name: coil_voltage}
+        group: pf_voltage_history
+        goal_semantics: null
+        control_semantics: &pf_voltage_semantics
+          control_kind: voltage
+          evidence_status: candidate
+          intervenability_claim: command_like_candidate
+          evidence_ref: *pf_evidence
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector: &pf_voltage_selector
+          axis: physical_component
+          components:
+            - XDC_PF_F_P1
+            - XDC_PF_F_P2
+            - XDC_PF_F_P4
+            - XDC_PF_F_P5
+          catalog_ref: *component_catalog
+          evidence_ref: *pf_evidence
+        axis_selector: null
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: &pf_voltage_normalization
+          scope: adapter
+          artifact:
+            artifact_id: task5-1.signal_stats
+            version: 0.5.0
+            sha256: 14e22b98f014a41034a61e2b73043bb4deba1e1ea1d89d8d1a868065300779ed
+        quality_rule_ref: *quality_rules
+
+      - binding_id: history.summary_power_nbi
+        signal: {source: summary, name: power_nbi}
+        group: nbi_history_context
+        goal_semantics: null
+        control_semantics: &nbi_semantics
+          control_kind: response_proxy
+          evidence_status: confirmed
+          intervenability_claim: observational_only
+          evidence_ref: *pf_evidence
+        goal_operator: null
+        reachability: null
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: W, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+    goal:
+      - binding_id: goal.pf_active_coil_current
+        signal: {source: pf_active, name: coil_current}
+        group: command_aligned_circuit_goal
+        goal_semantics: paired_observed
+        control_semantics: null
+        goal_operator: {kind: trajectory, reference_binding_id: null}
+        reachability: &paired_observed_reachability
+          scope: paired_observed_support
+          out_of_domain: reject
+          domain_ref:
+            artifact_id: task5_1.paired_observed_domain
+            version: 0.5.0
+            sha256: 9dcf35ddbdc59f6b9902c928a6fbf6060d6496f2bf80aa12f0eb6e9dc97f34c4
+        axis_semantics: physical_component
+        component_selector:
+          axis: physical_component
+          components:
+            - AMC_P2IL FEED CURRENT
+            - AMC_P2IU FEED CURRENT
+            - AMC_P2OL FEED CURRENT
+            - AMC_P2OU FEED CURRENT
+            - AMC_P4L FEED CURRENT
+            - AMC_P4U FEED CURRENT
+            - AMC_P5L FEED CURRENT
+            - AMC_P5U FEED CURRENT
+          catalog_ref: *component_catalog
+          evidence_ref: *pf_evidence
+        axis_selector: null
+        value_space: {native_units: A, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: goal.pf_active_solenoid_current
+        signal: {source: pf_active, name: solenoid_current}
+        group: command_aligned_circuit_goal
+        goal_semantics: paired_observed
+        control_semantics: null
+        goal_operator: {kind: trajectory, reference_binding_id: null}
+        reachability: *paired_observed_reachability
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: A, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: goal.summary_ip
+        signal: {source: summary, name: ip}
+        group: plasma_current_goal
+        goal_semantics: paired_observed
+        control_semantics: null
+        goal_operator: {kind: trajectory, reference_binding_id: null}
+        reachability: *paired_observed_reachability
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: A, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: goal.equilibrium_lcfs_r
+        signal: {source: equilibrium, name: lcfs_r}
+        group: optional_shape_goal
+        timing:
+          sampling: &equilibrium_sampling
+            alignment: nearest
+            tolerance_s: 0.0025
+            boundary: pad_missing
+        goal_semantics: paired_observed
+        control_semantics: null
+        goal_operator: {kind: trajectory, reference_binding_id: null}
+        reachability: *paired_observed_reachability
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector: &lcfs_axis
+          axis: contour_point
+          start: 0
+          stop: 170
+          order: transform_manifest
+        value_space: {native_units: m, representation: absolute}
+        semantic_transform_ref: &semantic_transforms
+          artifact_id: task5_1.semantic_transforms
+          version: 0.4.0
+          sha256: a7fc9ae6ea21bb182f72c92362c193c61256a7feb0d7c1676bb3370b9ebd6d75
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: goal.equilibrium_lcfs_z
+        signal: {source: equilibrium, name: lcfs_z}
+        group: optional_shape_goal
+        timing: {sampling: *equilibrium_sampling}
+        goal_semantics: paired_observed
+        control_semantics: null
+        goal_operator: {kind: trajectory, reference_binding_id: null}
+        reachability: *paired_observed_reachability
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector: *lcfs_axis
+        value_space: {native_units: m, representation: absolute}
+        semantic_transform_ref: *semantic_transforms
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+    control_target:
+      - binding_id: target.pf_active_coil_voltage
+        signal: {source: pf_active, name: coil_voltage}
+        group: pf_voltage_target
+        goal_semantics: null
+        control_semantics: *pf_voltage_semantics
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector: *pf_voltage_selector
+        axis_selector: null
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: *pf_voltage_normalization
+        quality_rule_ref: *quality_rules
+
+  availability:
+    requirements:
+      - requirement_id: state.forward_inputs.at_least_one_complete
+        slot: state_history
+        groups: [forward_input_history]
+        mode: min_count
+        min_count: 1
+        min_observed_fraction: 1.0
+      - requirement_id: history.pf_voltage.complete
+        slot: control_history
+        groups: [pf_voltage_history]
+        mode: all
+        min_count: null
+        min_observed_fraction: 1.0
+      - requirement_id: goal.command_aligned_circuit.complete
+        slot: goal
+        groups: [command_aligned_circuit_goal]
+        mode: all
+        min_count: null
+        min_observed_fraction: 1.0
+      - requirement_id: goal.plasma_current.complete
+        slot: goal
+        groups: [plasma_current_goal]
+        mode: all
+        min_count: null
+        min_observed_fraction: 1.0
+      - requirement_id: target.pf_voltage.complete
+        slot: control_target
+        groups: [pf_voltage_target]
+        mode: all
+        min_count: null
+        min_observed_fraction: 1.0
+
+  policies:
+    - policy_id: t5_1_voltage_only_v1
+      axes:
+        goal: command_aligned_current_plus_optional_lcfs
+        target: pf_voltage_only
+        selection: physical_core_v1
+      goal:
+        enabled_groups:
+          - command_aligned_circuit_goal
+          - plasma_current_goal
+          - optional_shape_goal
+        required_groups:
+          - command_aligned_circuit_goal
+          - plasma_current_goal
+      control:
+        generated_groups: [pf_voltage_target]
+        required_groups: [pf_voltage_target]
+        known_future_groups: []
+      selection:
+        required_context_groups: [pf_voltage_history]
+        availability_requirement_ids:
+          - state.forward_inputs.at_least_one_complete
+          - history.pf_voltage.complete
+          - goal.command_aligned_circuit.complete
+          - goal.plasma_current.complete
+          - target.pf_voltage.complete
+
+# Fetch-only signal inventory. Semantic history/goal/target roles are defined
+# only by the strict inverse_control contract above.
+sources_and_signals:
+  input_name: &fetch_signals
+    - [magnetics, flux_loop_flux]
+    - [magnetics, b_field_pol_probe_ccbv_field]
+    - [magnetics, b_field_pol_probe_obr_field]
+    - [magnetics, b_field_pol_probe_obv_field]
+    - [magnetics, b_field_tor_probe_saddle_voltage]
+    - [pf_active, coil_current]
+    - [pf_active, solenoid_current]
+    - [summary, ip]
+    - [pf_active, coil_voltage]
+    - [summary, power_nbi]
+    - [equilibrium, lcfs_r]
+    - [equilibrium, lcfs_z]
+  actuator_name: []
+  output_name: []
+
+data_fetch:
+  signals: *fetch_signals

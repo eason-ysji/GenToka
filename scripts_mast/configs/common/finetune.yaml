@@ -1,0 +1,217 @@
+seed: 54
+cuda_device: null
+runtime:
+  debug_logging: false
+run_id: null
+data:
+  local: true
+  local_path: data/tokamark_v1
+  discover_shots_from_local_zarr: false
+  local_zarr_split:
+    split_manifest_path: null
+    generation_seed: null
+    train_fraction: 0.8
+    val_fraction: 0.1
+    test_fraction: 0.1
+  explicit_shots_train: null
+  explicit_shots_val: null
+  explicit_shots_test: null
+  subset_of_shots: null
+  skip_shot_on_load_failure: true
+  keep_output_native: false
+  keep_native_chunks: false
+  cache:
+    enable: false
+    dtype: float16
+    output_native_dtype: float16
+    num_workers: 16
+    prefetch_factor: 2
+    persistent:
+      enable: false
+      cache_dir: runs/window_cache
+      read: true
+      write: none
+      nice: 10
+    max_windows:
+      train: null
+      val: null
+  split_file_path: third_party/tokamark/src/tokamark/metadata/TokaMark_data_splits.csv
+preprocess:
+  chunk:
+    chunk_length: 0.005
+    stride: null
+  trim_chunks:
+    max_chunks: 50
+  valid_windows:
+    min_valid_inputs_actuators: 1
+    min_valid_outputs: 1
+    min_valid_chunks: 1
+    window_stride_sec: 0.005
+embeddings:
+  mode: source
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: false
+    guardrails:
+      enable: true
+    objective:
+      thresholds:
+        output: 0.999
+      max_budget:
+        output: 9216
+collate:
+  p_drop_inputs: 0.05
+  p_drop_inputs_overrides: {}
+  p_drop_outputs: 0.0
+  p_drop_outputs_overrides: {}
+  p_drop_actuators: 0.0
+  p_drop_actuators_overrides: {}
+  p_drop_inputs_chunks: 0.05
+  p_drop_actuators_chunks: 0.0
+loader:
+  batch_size: 512
+  num_workers: 0
+  shuffle_train: true
+  drop_last: true
+  batches_per_epoch: null
+train:
+  resume: false
+  checkpoint_every_epochs: 5
+  early_stop:
+    patience: 0
+    delta: 0.0
+  amp:
+    enable: true
+  loss:
+    output_weights: {}
+    target_weights: {}
+  optimizer:
+    use_adamw: true
+  stages:
+  # Align the signal projections and output adapters while the backbone is frozen.
+  - name: ft_heads
+    epochs: 25
+    scheduler:
+      grad_accum_steps: 1
+      warmup_steps_fraction: 0.02
+    optimizer:
+      lr:
+        token_encoder: 0.0005
+        backbone: 0.0
+        modality_heads: 0.001
+        output_adapters: 0.005
+      wd:
+        token_encoder: 0.01
+        backbone: 0.0
+        modality_heads: 0.01
+        output_adapters: 0.01
+    freeze:
+      token_encoder: false
+      backbone: true
+      modality_heads: false
+      output_adapters: false
+  # Update the backbone and output adapters while keeping the token encoder fixed.
+  - name: ft_full
+    epochs: 75
+    scheduler:
+      grad_accum_steps: 1
+      warmup_steps_fraction: 0.02
+      backbone_warmup_epochs: 6
+    optimizer:
+      lr:
+        token_encoder: 0.0
+        backbone: 0.0005
+        modality_heads: 0.001
+        output_adapters: 0.005
+      wd:
+        token_encoder: 0.0
+        backbone: 0.01
+        modality_heads: 0.01
+        output_adapters: 0.01
+    freeze:
+      token_encoder: true
+      backbone: false
+      modality_heads: false
+      output_adapters: false
+model_source:
+  # Parts loaded from the pretraining checkpoint for a GenToka warm start.
+  checkpoint: latest
+  load_parts:
+    token_encoder: true
+    backbone: true
+    modality_heads: false
+    output_adapters: false
+model_scratch:
+  backbone:
+    d_model: 384
+    n_layers: 12
+    n_heads: 6
+    dim_ff: 1536
+    dropout: 0.0
+    activation: relu
+    preset: latte-s
+    token_attention: full
+    conditioning: timestep
+    type: latte_token
+    block_style: adaln
+    init_mode: zero
+    attention_mode: math
+    mlp_ratio: 4.0
+  diffusion_context_encoder:
+    native_branch:
+      enabled: false
+      native_only: false
+  output_adapters:
+    hidden_dim:
+      default: 0
+      bucketed:
+        enable: true
+        rules:
+        - max_out_dim: 64
+          hidden: 0
+        - max_out_dim: 512
+          hidden: 32
+        - max_out_dim: 4096
+          hidden: 64
+        - max_out_dim: 8192
+          hidden: 128
+        - max_out_dim: null
+          hidden: d_model
+      manual: {}
+finetune_model_overrides:
+  output_adapters:
+    hidden_dim:
+      default: 0
+      bucketed:
+        enable: true
+        rules:
+        - max_out_dim: 64
+          hidden: 0
+        - max_out_dim: 512
+          hidden: 32
+        - max_out_dim: 4096
+          hidden: 64
+        - max_out_dim: 8192
+          hidden: 128
+        - max_out_dim: null
+          hidden: d_model
+      manual: {}
+warmstart:
+  model_overrides: {}
+diffusion:
+  num_timesteps: 1000
+  beta_schedule: cosine
+  objective: v
+  output_space: dct
+  validation:
+    sampled_nrmse: true
+    sampled_nrmse_windows: 3000
+    sampled_nrmse_sample_steps: 2
+    sampled_nrmse_seed: 314159
+    every_epochs: 1
+  output_normalization:
+    mode: signal_scalar
+    std_floor: 1.0e-06
+    log_interval: 50000

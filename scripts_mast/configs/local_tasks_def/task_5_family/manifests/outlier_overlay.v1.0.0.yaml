@@ -1,0 +1,32 @@
+schema: gentoka.inverse_control.outlier_overlay/v1
+artifact_id: task5_family.outlier_overlay
+artifact_revision: 1.0.0
+
+base_manifest:
+  path: third_party/tokamark/src/MAST_tools/metadata/dict_outlier_metadata.yaml
+  sha256: c6378e65ac495787c537cee51fe3278c09b07a3eba2d6a526dbc1a220d84d3f9
+
+scope:
+  task_family: task_5
+  splits: [train, val, test]
+  action: mark_whole_shot_signal_absent
+  clipping: none
+  automatic_amplitude_threshold: none
+
+# These five traces were manually confirmed as PF command-divergence records.
+# Existing global exclusions (including shots 25453--25457) remain active via
+# base_manifest. Lower-amplitude candidates are deliberately retained until
+# they have comparable evidence.
+shot_signals:
+  27882: [pf_active-coil_voltage]
+  28235: [pf_active-coil_voltage]
+  28311: [pf_active-coil_voltage]
+  28313: [pf_active-coil_voltage]
+  28314: [pf_active-coil_voltage]
+
+evidence:
+  decision: exclude_from_nominal_supervised_inverse_cohort
+  reason: post-disruption_or_reconstruction_divergence_is_not_a_nominal_future_control_command
+  retained_for: separate_ood_and_failure_analysis
+  reviewed_signal: pf_active-coil_voltage
+  review_status: confirmed

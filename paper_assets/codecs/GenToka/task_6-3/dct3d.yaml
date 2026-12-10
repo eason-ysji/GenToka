@@ -1,0 +1,28 @@
+embeddings:
+  per_signal_overrides:
+    input:
+      summary-ip:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/input_summary-ip.npy
+          coeff_shape:
+          - 1
+          - 1
+          - 20
+          num_coeffs: 5
+          explained_energy: 0.9999016431424949
+          dim_distribution:
+            unique_h: 1
+            unique_w: 1
+            unique_t: 5
+          tuning_info:
+            target_energy: 0.999
+            k_target: 2
+            guardrail_min_k: 5
+            k_after_guardrails: 5
+            k_final: 5
+            n_windows: 121880
+            max_budget: 4096
+            flags:
+            - guardrail_up

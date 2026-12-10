@@ -1,0 +1,12 @@
+# Task-specific overrides for evaluation.
+#
+# Select the model to evaluate via CLI:
+#   python scripts_mast/run_eval_diffusion.py --task task_2-2 --model MODEL
+#
+# Eval results are automatically saved in: runs/<model_id>/eval/
+#
+# This file contains only task-specific eval settings:
+#   - metrics/traces settings
+#   - preprocess.valid_windows thresholds
+#   - eval-specific data selection
+

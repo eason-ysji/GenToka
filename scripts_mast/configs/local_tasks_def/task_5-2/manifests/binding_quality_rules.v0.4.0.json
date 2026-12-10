@@ -1,0 +1,189 @@
+{
+  "artifact_id": "task5_2.binding_quality_rules",
+  "artifact_revision": "0.4.0",
+  "binding_rule_map": {
+    "goal.thomson_scattering_n_e": "thomson_profile_pre_imputation_quality",
+    "history.gas_injection_total_injected": "context_trace_quality",
+    "history.pulse_schedule_i_plasma": "context_trace_quality",
+    "history.pulse_schedule_n_e_line": "context_trace_quality",
+    "history.summary_power_nbi": "context_trace_quality",
+    "state.interferometer_n_e_line": "dense_state_quality",
+    "state.magnetics_b_field_pol_probe_ccbv_field": "magnetic_pre_imputation_quality",
+    "state.magnetics_b_field_pol_probe_obr_field": "magnetic_pre_imputation_quality",
+    "state.magnetics_b_field_pol_probe_obv_field": "magnetic_pre_imputation_quality",
+    "state.magnetics_b_field_tor_probe_saddle_voltage": "magnetic_pre_imputation_quality",
+    "state.magnetics_flux_loop_flux": "magnetic_pre_imputation_quality",
+    "state.pf_active_coil_current": "dense_state_quality",
+    "state.pf_active_solenoid_current": "dense_state_quality",
+    "state.summary_ip": "dense_state_quality",
+    "state.thomson_scattering_n_e": "thomson_profile_pre_imputation_quality",
+    "state.thomson_scattering_t_e": "thomson_profile_pre_imputation_quality",
+    "history.gas_injection_valve_voltage": "gas_command_exact_axis_quality",
+    "target.gas_injection_valve_voltage": "gas_command_exact_axis_quality"
+  },
+  "common_invariants": {
+    "condition_requires": [
+      "observed",
+      "quality"
+    ],
+    "imputed_value_counts_as_observed": false,
+    "mask_granularity": "component_time",
+    "presence_alignment_separate_from_quality": true,
+    "supervision_requires": [
+      "generation",
+      "observed",
+      "quality"
+    ]
+  },
+  "contract_status": "density_to_fuelling_command_definition",
+  "normative": true,
+  "rules": {
+    "dense_state_quality": {
+      "component_time_rule": [
+        "source_value_is_finite_before_any_imputation",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "real_data_cohort_status": "open",
+      "required_binding_eligible": false,
+      "rule_id": "dense_state_quality",
+      "status": "open"
+    },
+    "magnetic_pre_imputation_quality": {
+      "component_time_rule": [
+        "source_value_is_finite_before_any_imputation",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "current_legacy_pipeline_preserves_pre_imputation_mask": false,
+      "imputed_zero_quality": false,
+      "real_data_cohort_status": "open",
+      "required_binding_eligible": false,
+      "rule_id": "magnetic_pre_imputation_quality",
+      "status": "open"
+    },
+    "thomson_profile_pre_imputation_quality": {
+      "component_time_rule": [
+        "source_value_is_finite_before_any_imputation",
+        "radial_coordinate_is_present_and_finite",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "current_legacy_pipeline_preserves_pre_imputation_mask": false,
+      "imputed_zero_quality": false,
+      "radial_axis_consistency_status": "open",
+      "real_data_cohort_status": "audited_raw_upper_bound",
+      "required_binding_eligible": false,
+      "rule_id": "thomson_profile_pre_imputation_quality",
+      "status": "provisional",
+      "availability_gate": {
+        "metric": "component_time_valid_fraction",
+        "minimum": 0.1,
+        "applies_to": "goal.thomson_scattering_n_e",
+        "full_120_by_10_completeness_required": false,
+        "evidence_ref": {
+          "artifact_id": "task5_2.gas_command_cohort_audit",
+          "version": "0.2.0",
+          "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/gas_command_cohort_audit.v0.2.0.json",
+          "sha256": "94a88fc7d13cb8aeda6f1376e8b68ab8bd04025f35b6d36bd5a35bf544e1b8a3",
+          "normative": false
+        }
+      },
+      "status_reason": "A real raw-mask audit supports a 0.10 future n_e component-time gate; missing profile elements remain invalid and are not zero-imputed."
+    },
+    "context_trace_quality": {
+      "component_time_rule": [
+        "source_value_is_finite_before_any_imputation",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "classification_does_not_change_quality_rule": true,
+      "required_binding_eligible": false,
+      "rule_id": "context_trace_quality",
+      "status": "provisional",
+      "status_reason": "Schedules, NBI summary, and cumulative gas are optional past context only."
+    },
+    "gas_command_exact_axis_quality": {
+      "component_time_rule": [
+        "source_value_is_finite_before_any_imputation",
+        "source_component_axis_is_registered_exact_ordered_G1_through_G12",
+        "selected_components_are_named_G1_G2_G3_G4_G11_G12",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "source_axis_mismatch_behavior": "mark_absent",
+      "selected_components": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G11",
+        "G12"
+      ],
+      "inactive_all_zero_is_valid": true,
+      "activity_threshold_is_quality_rule": false,
+      "imputation_allowed": false,
+      "required_binding_eligible": true,
+      "eligibility_scope": "audited_exact_axis_windows_with_complete_selected_command_history_or_target",
+      "rule_id": "gas_command_exact_axis_quality",
+      "status": "provisional_frozen",
+      "evidence": {
+        "gas_command_cohort_audit": {
+          "artifact_id": "task5_2.gas_command_cohort_audit",
+          "version": "0.2.0",
+          "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/gas_command_cohort_audit.v0.2.0.json",
+          "sha256": "94a88fc7d13cb8aeda6f1376e8b68ab8bd04025f35b6d36bd5a35bf544e1b8a3",
+          "normative": false
+        },
+        "local_raw_signal_registry": {
+          "artifact_id": "mast.raw_signal_registry",
+          "version": "0.1.0",
+          "path": "scripts_mast/configs/local_signal_registry/mast_raw_signal_registry.v0.1.0.json",
+          "sha256": "128170d074fffc70c112a6f967e0141acf2d7c4b6e88536ed164a42f9d5d73c3"
+        },
+        "gas_valve_component_stats": {
+          "artifact_id": "task5-2.signal_stats",
+          "version": "0.4.0",
+          "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/signal_stats.v0.4.0.json",
+          "sha256": "9b81c0bf60cc7643c9426a8b49df119c3e29e85c4d29e64ddef7a4d46a8beec2",
+          "source_split": "pretrain_aligned_train"
+        }
+      }
+    }
+  },
+  "schema": "gentoka.inverse_control.binding_quality_rules/v1",
+  "status": "open",
+  "task": {
+    "revision": "0.4.0",
+    "task_id": "task_5-2"
+  },
+  "evidence": {
+    "gas_command_cohort_audit": {
+      "artifact_id": "task5_2.gas_command_cohort_audit",
+      "version": "0.2.0",
+      "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/gas_command_cohort_audit.v0.2.0.json",
+      "sha256": "94a88fc7d13cb8aeda6f1376e8b68ab8bd04025f35b6d36bd5a35bf544e1b8a3",
+      "normative": false
+    },
+    "local_raw_signal_registry": {
+      "artifact_id": "mast.raw_signal_registry",
+      "version": "0.1.0",
+      "path": "scripts_mast/configs/local_signal_registry/mast_raw_signal_registry.v0.1.0.json",
+      "sha256": "128170d074fffc70c112a6f967e0141acf2d7c4b6e88536ed164a42f9d5d73c3"
+    },
+    "gas_valve_component_stats": {
+      "artifact_id": "task5-2.signal_stats",
+      "version": "0.4.0",
+      "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/signal_stats.v0.4.0.json",
+      "sha256": "9b81c0bf60cc7643c9426a8b49df119c3e29e85c4d29e64ddef7a4d46a8beec2",
+      "source_split": "pretrain_aligned_train"
+    },
+    "task5_data_protocol": {
+      "outlier_overlay": {
+        "path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/outlier_overlay.v1.0.0.yaml",
+        "sha256": "fb998c23da6fd569c99be4215272660a41dbde337a7284bdb3d25d26676a917a"
+      },
+      "pretrain_aligned_split": {
+        "manifest_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.npy",
+        "manifest_sha256": "70288e0980621226a14c837d99b9cf082e90ecd54a77cbfffcaa8ed9ab65e553",
+        "protocol_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.json",
+        "protocol_sha256": "c9b042fe476f437e1328222943e8cd42c682fa22a9163bcd70668ec1155b56c5"
+      }
+    }
+  }
+}

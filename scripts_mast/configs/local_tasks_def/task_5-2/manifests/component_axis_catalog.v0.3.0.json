@@ -1,0 +1,321 @@
+{
+  "artifact_id": "task5_2.component_axis_catalog",
+  "artifact_revision": "0.3.0",
+  "axes": {
+    "magnetics.ccbv_channel": {
+      "axis_kind": "physical_component",
+      "components": [
+        "AMB_CCBV01",
+        "AMB_CCBV02",
+        "AMB_CCBV03",
+        "AMB_CCBV04",
+        "AMB_CCBV05",
+        "AMB_CCBV06",
+        "AMB_CCBV07",
+        "AMB_CCBV08",
+        "AMB_CCBV09",
+        "AMB_CCBV10",
+        "AMB_CCBV11",
+        "AMB_CCBV12",
+        "AMB_CCBV13",
+        "AMB_CCBV14",
+        "AMB_CCBV15",
+        "AMB_CCBV16",
+        "AMB_CCBV17",
+        "AMB_CCBV18",
+        "AMB_CCBV19",
+        "AMB_CCBV20",
+        "AMB_CCBV21",
+        "AMB_CCBV22",
+        "AMB_CCBV23",
+        "AMB_CCBV24",
+        "AMB_CCBV25",
+        "AMB_CCBV26",
+        "AMB_CCBV27",
+        "AMB_CCBV28",
+        "AMB_CCBV29",
+        "AMB_CCBV30",
+        "AMB_CCBV31",
+        "AMB_CCBV32",
+        "AMB_CCBV33",
+        "AMB_CCBV34",
+        "AMB_CCBV35",
+        "AMB_CCBV36",
+        "AMB_CCBV37",
+        "AMB_CCBV38",
+        "AMB_CCBV39",
+        "AMB_CCBV40"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_pol_probe_ccbv_field"
+    },
+    "magnetics.flux_loop_channel": {
+      "axis_kind": "physical_component",
+      "components": [
+        "AMB_FL/CC03",
+        "AMB_FL/CC04",
+        "AMB_FL/CC05",
+        "AMB_FL/CC07",
+        "AMB_FL/CC09",
+        "AMB_FL/P3L/4",
+        "AMB_FL/P3U/1",
+        "AMB_FL/P3U/4",
+        "AMB_FL/P4L/1",
+        "AMB_FL/P4L/4",
+        "AMB_FL/P4U/4",
+        "AMB_FL/P5L/1",
+        "AMB_FL/P5L/4",
+        "AMB_FL/P5U/1",
+        "AMB_FL/P6L/1"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-flux_loop_flux"
+    },
+    "magnetics.obr_channel": {
+      "axis_kind": "physical_component",
+      "components": [
+        "AMB_OBR01",
+        "AMB_OBR02",
+        "AMB_OBR03",
+        "AMB_OBR04",
+        "AMB_OBR05",
+        "AMB_OBR06",
+        "AMB_OBR07",
+        "AMB_OBR08",
+        "AMB_OBR09",
+        "AMB_OBR10",
+        "AMB_OBR11",
+        "AMB_OBR12",
+        "AMB_OBR13",
+        "AMB_OBR14",
+        "AMB_OBR15",
+        "AMB_OBR16",
+        "AMB_OBR17",
+        "AMB_OBR18"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_pol_probe_obr_field"
+    },
+    "magnetics.obv_channel": {
+      "axis_kind": "physical_component",
+      "components": [
+        "AMB_OBV01",
+        "AMB_OBV02",
+        "AMB_OBV03",
+        "AMB_OBV04",
+        "AMB_OBV05",
+        "AMB_OBV06",
+        "AMB_OBV07",
+        "AMB_OBV08",
+        "AMB_OBV09",
+        "AMB_OBV10",
+        "AMB_OBV11",
+        "AMB_OBV12",
+        "AMB_OBV13",
+        "AMB_OBV14",
+        "AMB_OBV15",
+        "AMB_OBV16",
+        "AMB_OBV17",
+        "AMB_OBV18"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_pol_probe_obv_field"
+    },
+    "magnetics.saddle_voltage_channel": {
+      "axis_kind": "physical_component",
+      "components": [
+        "XMB_SAD/OUT/M01",
+        "XMB_SAD/OUT/M02",
+        "XMB_SAD/OUT/M03",
+        "XMB_SAD/OUT/M04",
+        "XMB_SAD/OUT/M05",
+        "XMB_SAD/OUT/M06",
+        "XMB_SAD/OUT/M07",
+        "XMB_SAD/OUT/M08",
+        "XMB_SAD/OUT/M09",
+        "XMB_SAD/OUT/M10",
+        "XMB_SAD/OUT/M11",
+        "XMB_SAD/OUT/M12"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_tor_probe_saddle_voltage"
+    },
+    "pf_active.coil_current_component": {
+      "axis_kind": "physical_component",
+      "components": [
+        "AMC_P2IL FEED CURRENT",
+        "AMC_P2IU FEED CURRENT",
+        "AMC_P2OL FEED CURRENT",
+        "AMC_P2OU FEED CURRENT",
+        "AMC_P3L FEED CURRENT",
+        "AMC_P3U FEED CURRENT",
+        "AMC_P4L FEED CURRENT",
+        "AMC_P4U FEED CURRENT",
+        "AMC_P5L FEED CURRENT",
+        "AMC_P5U FEED CURRENT"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "pf_active-coil_current"
+    },
+    "gas_injection.valve_voltage_fuelling_group": {
+      "axis_kind": "physical_component",
+      "catalog_status": "confirmed_for_registered_exact_axis_cohort",
+      "components": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G11",
+        "G12"
+      ],
+      "source_signal": "gas_injection-valve_voltage",
+      "source_axis_authority": {
+        "axis_id": "gas_injection.logical_group_g1_g12",
+        "accepted_components": [
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "G10",
+          "G11",
+          "G12"
+        ],
+        "required_exact_order": true,
+        "required_first_axis_length": 12,
+        "selected_zero_based_positions": [
+          0,
+          1,
+          2,
+          3,
+          10,
+          11
+        ],
+        "selection_by_component_name": true,
+        "mismatch_behavior": "mark_absent",
+        "positional_truncation_allowed": false,
+        "mapping_18_19_20_channels_allowed": false
+      },
+      "alias_policy": {
+        "accepted_case_insensitive_regex": "^/?XDC(?:_|/)GAS(?:_|/)F(?:_|/)G([1-9]|1[0-2])$",
+        "canonical_template": "G{capture_1}",
+        "unrecognized_alias_behavior": "mark_absent"
+      },
+      "status_reason": "The local registry accepts only an exact ordered G1..G12 source axis; the semantic selector then extracts six fuelling groups by name."
+    }
+  },
+  "evidence": {
+    "parent_task_3_3": {
+      "config_sha256": "438bc7fce52adce4f9887e7f5f80dbc5fc71890681636067e1a372b52bc66da2"
+    },
+    "task5_1_component_catalog": {
+      "sha256": "390aaae9a803972b7cddc4d7ce11c3977a78aa5bdf1557b92e6b6fa977a0065d",
+      "usage": "reused component names and source order"
+    },
+    "gas_command_cohort_audit": {
+      "artifact_id": "task5_2.gas_command_cohort_audit",
+      "version": "0.2.0",
+      "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/gas_command_cohort_audit.v0.2.0.json",
+      "sha256": "94a88fc7d13cb8aeda6f1376e8b68ab8bd04025f35b6d36bd5a35bf544e1b8a3",
+      "normative": false
+    },
+    "local_raw_signal_registry": {
+      "artifact_id": "mast.raw_signal_registry",
+      "version": "0.1.0",
+      "path": "scripts_mast/configs/local_signal_registry/mast_raw_signal_registry.v0.1.0.json",
+      "sha256": "128170d074fffc70c112a6f967e0141acf2d7c4b6e88536ed164a42f9d5d73c3"
+    },
+    "gas_valve_component_stats": {
+      "artifact_id": "mast.gas_valve_component_stats",
+      "version": "0.1.0",
+      "path": "scripts_mast/configs/local_signal_registry/gas_valve_component_stats.v0.1.0.json",
+      "sha256": "22b7e1ecfe98bf5487c9729e680b6ca6a184e1c998594f6a227985b12d5d0c7f",
+      "source_split": "train_shot_ids"
+    }
+  },
+  "normative": true,
+  "schema": "gentoka.inverse_control.component_axis_catalog/v1",
+  "signal_units": {
+    "interferometer-n_e_line": {
+      "native_units": "1 / m ** 2",
+      "status": "confirmed"
+    },
+    "magnetics-b_field_pol_probe_ccbv_field": {
+      "native_units": "T",
+      "status": "provisional"
+    },
+    "magnetics-b_field_pol_probe_obr_field": {
+      "native_units": "T",
+      "status": "provisional"
+    },
+    "magnetics-b_field_pol_probe_obv_field": {
+      "native_units": "T",
+      "status": "provisional"
+    },
+    "magnetics-b_field_tor_probe_saddle_voltage": {
+      "native_units": "unknown",
+      "status": "open"
+    },
+    "magnetics-flux_loop_flux": {
+      "native_units": "Wb",
+      "status": "provisional"
+    },
+    "pf_active-coil_current": {
+      "native_units": "A",
+      "status": "confirmed"
+    },
+    "pf_active-solenoid_current": {
+      "native_units": "A",
+      "status": "confirmed"
+    },
+    "summary-ip": {
+      "native_units": "A",
+      "status": "provisional"
+    },
+    "gas_injection-valve_voltage": {
+      "native_units": "V",
+      "status": "confirmed"
+    }
+  },
+  "status": "provisional_frozen",
+  "task": {
+    "revision": "0.3.0",
+    "task_id": "task_5-2"
+  },
+  "contract_status": "density_to_fuelling_command_definition",
+  "selectors": {
+    "gas_command.density_fuelling_core": {
+      "axis_id": "gas_injection.valve_voltage_fuelling_group",
+      "components": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G11",
+        "G12"
+      ],
+      "excluded_components": [
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "selected_zero_based_source_positions": [
+        0,
+        1,
+        2,
+        3,
+        10,
+        11
+      ],
+      "full_source_axis_must_be_registered_before_selection": true,
+      "evidence_status": "confirmed_for_audited_candidate_cohort"
+    }
+  }
+}

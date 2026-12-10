@@ -1,0 +1,141 @@
+{
+  "artifact_id": "task6_family.pretrain_aligned_valid_split",
+  "artifact_revision": "0.2.0",
+  "schema": "gentoka.disruption_prediction.data_protocol/v1",
+  "label_authority": {
+    "path": "paper_assets/metadata/mast_labels_disruption.csv",
+    "sha256": "a6437e2984373a8f656726cb830a0044c1209d0237f80e9aadba273ade6525a3",
+    "columns": {
+      "shot_id": "shot",
+      "is_disruptive": "is_disruptive",
+      "disruption_time_s": "t_disruption_s",
+      "status": "label_status"
+    },
+    "allowed_statuses": [
+      "valid",
+      "secondary_disruption",
+      "invalid",
+      "missing_signal"
+    ],
+    "counts": {
+      "rows": 10129,
+      "valid": 9733,
+      "valid_disruptive": 7389,
+      "valid_non_disruptive": 2344,
+      "secondary_disruption": 251,
+      "invalid": 134,
+      "missing_signal": 11
+    },
+    "negative_time_policy": "ignore_and_normalize_to_null"
+  },
+  "parent_split": {
+    "path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.npy",
+    "sha256": "70288e0980621226a14c837d99b9cf082e90ecd54a77cbfffcaa8ed9ab65e553",
+    "counts": {
+      "train": 8963,
+      "val": 1115,
+      "test": 1110
+    }
+  },
+  "derived_split": {
+    "method": "ordered_intersection(parent_split, label_status == valid) minus explicit exclusions",
+    "included_statuses": ["valid"],
+    "excluded_statuses": ["secondary_disruption", "invalid", "missing_signal"],
+    "explicit_excluded_shot_ids": [16032],
+    "explicit_exclusions": [
+      {
+        "shot_id": 16032,
+        "reason": "unreadable_sxr_time_array"
+      }
+    ],
+    "counts": {
+      "train": {
+        "total": 7486,
+        "disruptive": 5643,
+        "non_disruptive": 1843
+      },
+      "val": {
+        "total": 937,
+        "disruptive": 706,
+        "non_disruptive": 231
+      },
+      "test": {
+        "total": 933,
+        "disruptive": 715,
+        "non_disruptive": 218
+      }
+    },
+    "ordered_shot_ids_sha256": {
+      "train": "e636de035e17ce7d32d46c49b024a020d66fb29452dfe0aff84ea55ca3b22b62",
+      "val": "39b02cfbc794e9558cf44ab733b1e54fa10133b81784b3de1b5dccaf3f28c133",
+      "test": "106cc937a0b96407b4537775ed55e580dac471f3c6fea6e2304e025b1d6b4071"
+    },
+    "ordered_resolved_shot_ids_sha256": "b7a37bb82b48c23da0f07c302e892248d3bc0376395f676843f05282aed005bf",
+    "valid_shots_outside_parent_split": 376
+  },
+  "signal_stats_authority": {
+    "path": "third_party/tokamark/src/tokamark/metadata/dict_signals_stats.yaml",
+    "sha256": "5aa7eaff2646c8fd32d3439ca0e663299835863e784d58f9b6d75be0ca086614"
+  },
+  "outlier_metadata_authority": {
+    "path": "third_party/tokamark/src/MAST_tools/metadata/dict_outlier_metadata.yaml",
+    "sha256": "c6378e65ac495787c537cee51fe3278c09b07a3eba2d6a526dbc1a220d84d3f9"
+  },
+  "window_grid_authority": {
+    "schema": "gentoka.disruption_prediction.window_grid/v1",
+    "path": "scripts_mast/configs/local_tasks_def/task_6_family/manifests/ip_anchored_window_grid.v0.2.0.npy",
+    "sha256": "ec4d92e4d52f785388663fc808f829695c25e809166ca6586859efb833dbe5eb",
+    "source_zarr_root": "data/disruption",
+    "anchor_signal": "summary-ip",
+    "history_s": 0.100,
+    "output_length_s": 0.001,
+    "cadence_s": 0.010,
+    "history_interval": "left_closed_right_open",
+    "disruptive_cut_policy": "t_cut < t_disruption_s",
+    "counts": {
+      "train": {"shots": 7486, "windows": 322955, "min_windows": 7, "max_windows": 324},
+      "val": {"shots": 937, "windows": 40502, "min_windows": 10, "max_windows": 321},
+      "test": {"shots": 933, "windows": 39967, "min_windows": 9, "max_windows": 321}
+    },
+    "zero_window_shots": 0,
+    "disruptive_without_positive_windows": 0
+  },
+  "train_window_selection_authority": {
+    "schema": "gentoka.disruption_prediction.train_window_selection/v1",
+    "policy": "frozen_balanced_soft_ttd_v1",
+    "path": "scripts_mast/configs/local_tasks_def/task_6_family/manifests/train_window_selection.v0.2.0.npy",
+    "sha256": "c081e400c62270df507acbf9d99122502801c353bfab4a8b782f646523bbb8e1",
+    "counts": {
+      "parent_windows": 322955,
+      "selected_windows": 113148,
+      "selected_shots": 7486,
+      "strata": {
+        "normal_zero": 28287,
+        "disruptive_safe_zero": 28287,
+        "warning_early": 26845,
+        "warning_high": 24096,
+        "too_late": 5633
+      }
+    },
+    "available_strata": {
+      "normal_zero": 119076,
+      "disruptive_safe_zero": 147305,
+      "warning_early": 26845,
+      "warning_high": 24096,
+      "too_late": 5633
+    },
+    "parent_window_keys_sha256": "53ee5b642a59614385499b2835a22325158a5f00947053f4db35b42283440e11",
+    "selected_window_keys_sha256": "788e50f89b7196ae0b870b16eb8fbd5a56d2acd690c0fdc81ca3d2a4a9785640"
+  },
+  "rules": {
+    "runtime_regeneration": "forbidden",
+    "parent_order_preserved": true,
+    "splits_are_pairwise_disjoint": true,
+    "within_split_unique": true,
+    "secondary_disruption_v0_2": "excluded_explicitly_not_deleted",
+    "eligible_shot_without_label": "reject",
+    "explicit_unreadable_shot_policy": "exclude_from_all_task_variants",
+    "train_window_selection": "frozen_authority",
+    "validation_and_test_window_selection": "complete_dense_grid"
+  }
+}

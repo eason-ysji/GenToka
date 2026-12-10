@@ -1,0 +1,26 @@
+# Voltage-only inverse-task representation policy:
+# - inherit input/history-control DCT artifacts from the supervised pretrain;
+# - represent only the declared future circuit/current/LCFS goals with identity chunks;
+# - re-tune only the four-channel future PF-voltage output.
+
+embeddings:
+  mode: source
+  per_signal_overrides:
+    actuator:
+      pf_active-coil_current: &goal_identity
+        encoder_name: identity
+        encoder_kwargs: {}
+      pf_active-solenoid_current: *goal_identity
+      summary-ip: *goal_identity
+      equilibrium-lcfs_r: *goal_identity
+      equilibrium-lcfs_z: *goal_identity
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: true
+    objective:
+      thresholds:
+        output: 0.999
+      max_budget:
+        output: 4096

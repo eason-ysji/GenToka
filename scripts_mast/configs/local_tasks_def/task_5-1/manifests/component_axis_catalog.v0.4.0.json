@@ -1,0 +1,440 @@
+{
+  "artifact_id": "task5_1.component_axis_catalog",
+  "artifact_revision": "0.4.0",
+  "axes": {
+    "equilibrium.lcfs_contour_index_170": {
+      "axis_kind": "transform_coordinate",
+      "catalog_status": "confirmed",
+      "coordinate_count": 170,
+      "coordinate_range": {
+        "start_inclusive": 0,
+        "stop_exclusive": 170
+      },
+      "cross_shot_physical_correspondence_status": "open",
+      "physical_component_catalog": false,
+      "point_order_authority": "task5_1.semantic_transforms",
+      "source_signals": [
+        "equilibrium-lcfs_r",
+        "equilibrium-lcfs_z"
+      ],
+      "status_reason": "The output length and transform-space interpretation are confirmed; contour start-point and cross-shot point correspondence are not established."
+    },
+    "equilibrium.x_point_r_component": {
+      "axis_kind": "physical_component",
+      "catalog_status": "provisional",
+      "components": [
+        "EFM_XPOINT1_R(C)",
+        "EFM_XPOINT2_R(C)"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "equilibrium-x_point_r",
+      "status_reason": "Names and order are sampled from one raw metadata authority and are not frozen corpus-wide."
+    },
+    "equilibrium.x_point_z_component": {
+      "axis_kind": "physical_component",
+      "catalog_status": "provisional",
+      "components": [
+        "EFM_XPOINT1_Z(C)",
+        "EFM_XPOINT2_Z(C)"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "equilibrium-x_point_z",
+      "status_reason": "Names and order are sampled from one raw metadata authority and are not frozen corpus-wide."
+    },
+    "magnetics.ccbv_channel": {
+      "axis_kind": "physical_component",
+      "catalog_status": "provisional",
+      "components": [
+        "AMB_CCBV01",
+        "AMB_CCBV02",
+        "AMB_CCBV03",
+        "AMB_CCBV04",
+        "AMB_CCBV05",
+        "AMB_CCBV06",
+        "AMB_CCBV07",
+        "AMB_CCBV08",
+        "AMB_CCBV09",
+        "AMB_CCBV10",
+        "AMB_CCBV11",
+        "AMB_CCBV12",
+        "AMB_CCBV13",
+        "AMB_CCBV14",
+        "AMB_CCBV15",
+        "AMB_CCBV16",
+        "AMB_CCBV17",
+        "AMB_CCBV18",
+        "AMB_CCBV19",
+        "AMB_CCBV20",
+        "AMB_CCBV21",
+        "AMB_CCBV22",
+        "AMB_CCBV23",
+        "AMB_CCBV24",
+        "AMB_CCBV25",
+        "AMB_CCBV26",
+        "AMB_CCBV27",
+        "AMB_CCBV28",
+        "AMB_CCBV29",
+        "AMB_CCBV30",
+        "AMB_CCBV31",
+        "AMB_CCBV32",
+        "AMB_CCBV33",
+        "AMB_CCBV34",
+        "AMB_CCBV35",
+        "AMB_CCBV36",
+        "AMB_CCBV37",
+        "AMB_CCBV38",
+        "AMB_CCBV39",
+        "AMB_CCBV40"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_pol_probe_ccbv_field"
+    },
+    "magnetics.flux_loop_channel": {
+      "axis_kind": "physical_component",
+      "catalog_status": "provisional",
+      "components": [
+        "AMB_FL/CC03",
+        "AMB_FL/CC04",
+        "AMB_FL/CC05",
+        "AMB_FL/CC07",
+        "AMB_FL/CC09",
+        "AMB_FL/P3L/4",
+        "AMB_FL/P3U/1",
+        "AMB_FL/P3U/4",
+        "AMB_FL/P4L/1",
+        "AMB_FL/P4L/4",
+        "AMB_FL/P4U/4",
+        "AMB_FL/P5L/1",
+        "AMB_FL/P5L/4",
+        "AMB_FL/P5U/1",
+        "AMB_FL/P6L/1"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-flux_loop_flux"
+    },
+    "magnetics.obr_channel": {
+      "axis_kind": "physical_component",
+      "catalog_status": "provisional",
+      "components": [
+        "AMB_OBR01",
+        "AMB_OBR02",
+        "AMB_OBR03",
+        "AMB_OBR04",
+        "AMB_OBR05",
+        "AMB_OBR06",
+        "AMB_OBR07",
+        "AMB_OBR08",
+        "AMB_OBR09",
+        "AMB_OBR10",
+        "AMB_OBR11",
+        "AMB_OBR12",
+        "AMB_OBR13",
+        "AMB_OBR14",
+        "AMB_OBR15",
+        "AMB_OBR16",
+        "AMB_OBR17",
+        "AMB_OBR18"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_pol_probe_obr_field"
+    },
+    "magnetics.obv_channel": {
+      "axis_kind": "physical_component",
+      "catalog_status": "provisional",
+      "components": [
+        "AMB_OBV01",
+        "AMB_OBV02",
+        "AMB_OBV03",
+        "AMB_OBV04",
+        "AMB_OBV05",
+        "AMB_OBV06",
+        "AMB_OBV07",
+        "AMB_OBV08",
+        "AMB_OBV09",
+        "AMB_OBV10",
+        "AMB_OBV11",
+        "AMB_OBV12",
+        "AMB_OBV13",
+        "AMB_OBV14",
+        "AMB_OBV15",
+        "AMB_OBV16",
+        "AMB_OBV17",
+        "AMB_OBV18"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_pol_probe_obv_field"
+    },
+    "magnetics.saddle_voltage_channel": {
+      "axis_kind": "physical_component",
+      "catalog_status": "provisional",
+      "components": [
+        "XMB_SAD/OUT/M01",
+        "XMB_SAD/OUT/M02",
+        "XMB_SAD/OUT/M03",
+        "XMB_SAD/OUT/M04",
+        "XMB_SAD/OUT/M05",
+        "XMB_SAD/OUT/M06",
+        "XMB_SAD/OUT/M07",
+        "XMB_SAD/OUT/M08",
+        "XMB_SAD/OUT/M09",
+        "XMB_SAD/OUT/M10",
+        "XMB_SAD/OUT/M11",
+        "XMB_SAD/OUT/M12"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "magnetics-b_field_tor_probe_saddle_voltage"
+    },
+    "pf_active.coil_current_component": {
+      "axis_kind": "physical_component",
+      "catalog_status": "confirmed",
+      "components": [
+        "AMC_P2IL FEED CURRENT",
+        "AMC_P2IU FEED CURRENT",
+        "AMC_P2OL FEED CURRENT",
+        "AMC_P2OU FEED CURRENT",
+        "AMC_P3L FEED CURRENT",
+        "AMC_P3U FEED CURRENT",
+        "AMC_P4L FEED CURRENT",
+        "AMC_P4U FEED CURRENT",
+        "AMC_P5L FEED CURRENT",
+        "AMC_P5U FEED CURRENT"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "pf_active-coil_current",
+      "status_reason": "The local ten-component catalog is confirmed, but corpus-wide coordinate consistency remains unaudited."
+    },
+    "pf_active.coil_voltage_component": {
+      "alias_policy": {
+        "accepted_pattern": "case-insensitive optional-leading-slash xdc/pf/f/p[1245]",
+        "canonicalization": "XDC_PF_F_P{component_number}",
+        "unlisted_alias_behavior": "reject"
+      },
+      "axis_kind": "physical_component",
+      "catalog_status": "confirmed",
+      "components": [
+        "XDC_PF_F_P1",
+        "XDC_PF_F_P2",
+        "XDC_PF_F_P4",
+        "XDC_PF_F_P5"
+      ],
+      "corpus_consistency_status": "open",
+      "source_signal": "pf_active-coil_voltage",
+      "status_reason": "The local four-component catalog and accepted aliases are confirmed; corpus-wide coordinate consistency remains unaudited."
+    }
+  },
+  "evidence": {
+    "signal_inventory": {
+      "status": "confirmed_inventory",
+      "scope": "Signal and component inventory from MAST metadata."
+    },
+    "raw_metadata_sample": {
+      "sha256": "7c819440c8e25863a86ba085e892341d4482797a40b16ab9e74f8b4ab26ed3ec",
+      "status": "provisional_sample_only"
+    },
+    "stats_catalog": {
+      "sha256": "5aa7eaff2646c8fd32d3439ca0e663299835863e784d58f9b6d75be0ca086614",
+      "status": "confirmed_shape_and_dt_authority"
+    }
+  },
+  "normative": true,
+  "schema": "gentoka.inverse_control.component_axis_catalog/v1",
+  "selectors": {
+    "pf_current.command_aligned_candidate": {
+      "axis_id": "pf_active.coil_current_component",
+      "components": [
+        "AMC_P2IL FEED CURRENT",
+        "AMC_P2IU FEED CURRENT",
+        "AMC_P2OL FEED CURRENT",
+        "AMC_P2OU FEED CURRENT",
+        "AMC_P4L FEED CURRENT",
+        "AMC_P4U FEED CURRENT",
+        "AMC_P5L FEED CURRENT",
+        "AMC_P5U FEED CURRENT"
+      ],
+      "evidence_status": "provisional",
+      "excluded_components": [
+        "AMC_P3L FEED CURRENT",
+        "AMC_P3U FEED CURRENT"
+      ],
+      "status_reason": "P2/P4/P5 are only evidence-qualified candidate response groups; this selector is not a causal controllability claim."
+    },
+    "pf_current.full_observed": {
+      "axis_id": "pf_active.coil_current_component",
+      "components": [
+        "AMC_P2IL FEED CURRENT",
+        "AMC_P2IU FEED CURRENT",
+        "AMC_P2OL FEED CURRENT",
+        "AMC_P2OU FEED CURRENT",
+        "AMC_P3L FEED CURRENT",
+        "AMC_P3U FEED CURRENT",
+        "AMC_P4L FEED CURRENT",
+        "AMC_P4U FEED CURRENT",
+        "AMC_P5L FEED CURRENT",
+        "AMC_P5U FEED CURRENT"
+      ],
+      "evidence_status": "confirmed",
+      "semantic_scope": "observational_state_only"
+    },
+    "pf_current.unmatched_p3": {
+      "axis_id": "pf_active.coil_current_component",
+      "components": [
+        "AMC_P3L FEED CURRENT",
+        "AMC_P3U FEED CURRENT"
+      ],
+      "evidence_status": "confirmed",
+      "generated_voltage_match": false,
+      "required_goal_allowed": false
+    },
+    "pf_voltage.all_generated": {
+      "axis_id": "pf_active.coil_voltage_component",
+      "components": [
+        "XDC_PF_F_P1",
+        "XDC_PF_F_P2",
+        "XDC_PF_F_P4",
+        "XDC_PF_F_P5"
+      ],
+      "evidence_status": "confirmed"
+    }
+  },
+  "signal_units": {
+    "equilibrium-beta_normal": {
+      "native_units": "T",
+      "status": "open",
+      "status_reason": "Source attribute says T; physical correctness is unverified."
+    },
+    "equilibrium-beta_pol": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty."
+    },
+    "equilibrium-beta_tor": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty."
+    },
+    "equilibrium-bphi_rmag": {
+      "native_units": "T",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "equilibrium-bvac_rmag": {
+      "native_units": "T",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "equilibrium-elongation": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty; dimensionless must not be inferred."
+    },
+    "equilibrium-elongation_axis": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty; dimensionless must not be inferred."
+    },
+    "equilibrium-lcfs_r": {
+      "native_units": "m",
+      "status": "confirmed"
+    },
+    "equilibrium-lcfs_z": {
+      "native_units": "m",
+      "status": "confirmed"
+    },
+    "equilibrium-magnetic_axis_r": {
+      "native_units": "m",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "equilibrium-magnetic_axis_z": {
+      "native_units": "m",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "equilibrium-minor_radius": {
+      "native_units": "m",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "equilibrium-q95": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty; dimensionless must not be inferred."
+    },
+    "equilibrium-triangularity_lower": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty; dimensionless must not be inferred."
+    },
+    "equilibrium-triangularity_upper": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty; dimensionless must not be inferred."
+    },
+    "equilibrium-x_point_r": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty."
+    },
+    "equilibrium-x_point_z": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is empty."
+    },
+    "magnetics-b_field_pol_probe_ccbv_field": {
+      "native_units": "T",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "magnetics-b_field_pol_probe_obr_field": {
+      "native_units": "T",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "magnetics-b_field_pol_probe_obv_field": {
+      "native_units": "T",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "magnetics-b_field_tor_probe_saddle_voltage": {
+      "native_units": null,
+      "status": "open",
+      "status_reason": "Raw units attribute is absent."
+    },
+    "magnetics-flux_loop_flux": {
+      "native_units": "Wb",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "pf_active-coil_current": {
+      "native_units": "A",
+      "status": "confirmed"
+    },
+    "pf_active-coil_voltage": {
+      "native_units": "V",
+      "status": "confirmed"
+    },
+    "pf_active-solenoid_current": {
+      "native_units": "A",
+      "status": "confirmed"
+    },
+    "summary-ip": {
+      "native_units": "A",
+      "status": "provisional",
+      "status_reason": "Sampled raw metadata only."
+    },
+    "summary-power_nbi": {
+      "native_units": "W",
+      "status": "confirmed"
+    }
+  },
+  "status": "provisional",
+  "status_vocabulary": [
+    "confirmed",
+    "provisional",
+    "open"
+  ],
+  "task": {
+    "revision": "0.4.0",
+    "task_id": "task_5-1"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "artifact_id": "task5_1.pf_relation_evidence",
+  "artifact_revision": "0.4.0",
+  "causal_wiring_claim": false,
+  "control_semantics": {
+    "pf_active-coil_voltage": {
+      "control_kind": "voltage",
+      "deployment_claim_allowed": false,
+      "evidence_status": "candidate",
+      "hardware_command_interface_verified": false,
+      "intervenability_claim": "command_like_candidate",
+      "status": "provisional",
+      "status_reason": "The source label is pcs fpcommand vector and the trace is command-like, but no hardware interface or dispatch authority has been verified."
+    },
+    "summary-power_nbi": {
+      "control_kind": "response_proxy",
+      "evidence_status": "confirmed",
+      "intervenability_claim": "observational_only",
+      "primary_control_target_allowed": false,
+      "request_or_command_verified": false,
+      "status": "confirmed",
+      "status_reason": "This signal is a plasma-coupled NBI power summary/proxy, not a requested or dispatched NBI command."
+    }
+  },
+  "evidence": {
+    "physics_sample32": {
+      "scope": "Observational derivative correlations in a 32-shot sample; not causal identification."
+    },
+    "raw_metadata_sample": {
+      "path": "data/tokamark_v1/23602.zarr/.zmetadata",
+      "sha256": "7c819440c8e25863a86ba085e892341d4482797a40b16ab9e74f8b4ab26ed3ec",
+      "scope": "sampled labels, dimensions and units; not hardware wiring authority"
+    },
+    "signal_registry": {
+      "scope": "Signal and component inventory from MAST metadata."
+    }
+  },
+  "generated_signal": "pf_active-coil_voltage",
+  "normative": true,
+  "relation_semantics": "evidence_qualified_candidate_group_relation_only",
+  "relations": [
+    {
+      "causal_wiring_claim": false,
+      "generated_components": [
+        "XDC_PF_F_P1"
+      ],
+      "intervenability_claim": false,
+      "relation_id": "pf_p1_to_solenoid_candidate",
+      "relation_status": "provisional",
+      "relation_type": "candidate_group_relation",
+      "response_components": [
+        "AMC_SOL CURRENT"
+      ],
+      "response_signal": "pf_active-solenoid_current",
+      "status_reason": "Strong name/physics correspondence and sampled derivative correlation support a candidate group relation only."
+    },
+    {
+      "causal_wiring_claim": false,
+      "generated_components": [
+        "XDC_PF_F_P2"
+      ],
+      "intervenability_claim": false,
+      "one_to_one_channel_map": false,
+      "relation_id": "pf_p2_to_p2_feeds_candidate",
+      "relation_status": "provisional",
+      "relation_type": "candidate_group_relation",
+      "response_components": [
+        "AMC_P2IL FEED CURRENT",
+        "AMC_P2IU FEED CURRENT",
+        "AMC_P2OL FEED CURRENT",
+        "AMC_P2OU FEED CURRENT"
+      ],
+      "response_signal": "pf_active-coil_current",
+      "status_reason": "Name matching and sampled derivative correlation do not establish a one-to-one wiring map."
+    },
+    {
+      "causal_wiring_claim": false,
+      "generated_components": [
+        "XDC_PF_F_P4"
+      ],
+      "intervenability_claim": false,
+      "one_to_one_channel_map": false,
+      "relation_id": "pf_p4_to_p4_feeds_candidate",
+      "relation_status": "provisional",
+      "relation_type": "candidate_group_relation",
+      "response_components": [
+        "AMC_P4L FEED CURRENT",
+        "AMC_P4U FEED CURRENT"
+      ],
+      "response_signal": "pf_active-coil_current",
+      "status_reason": "Name matching and sampled derivative correlation support a group-level candidate only."
+    },
+    {
+      "causal_wiring_claim": false,
+      "confounding_status": "open",
+      "generated_components": [
+        "XDC_PF_F_P5"
+      ],
+      "intervenability_claim": false,
+      "one_to_one_channel_map": false,
+      "relation_id": "pf_p5_to_p5_feeds_candidate",
+      "relation_status": "provisional",
+      "relation_type": "candidate_group_relation",
+      "response_components": [
+        "AMC_P5L FEED CURRENT",
+        "AMC_P5U FEED CURRENT"
+      ],
+      "response_signal": "pf_active-coil_current",
+      "status_reason": "Name matching is strong, while sampled correlations are confounded by co-varying voltage traces."
+    },
+    {
+      "causal_wiring_claim": false,
+      "generated_components": [],
+      "intervenability_claim": false,
+      "relation_id": "pf_p3_unmatched",
+      "relation_status": "confirmed",
+      "relation_type": "unmatched_goal_components",
+      "required_command_aligned_goal_allowed": false,
+      "response_components": [
+        "AMC_P3L FEED CURRENT",
+        "AMC_P3U FEED CURRENT"
+      ],
+      "response_signal": "pf_active-coil_current",
+      "status_reason": "No P3 component exists in the four-channel generated voltage catalog."
+    }
+  ],
+  "schema": "gentoka.inverse_control.pf_relation_evidence/v1",
+  "status": "provisional",
+  "status_vocabulary": [
+    "confirmed",
+    "provisional",
+    "open"
+  ],
+  "task": {
+    "revision": "0.4.0",
+    "task_id": "task_5-1"
+  }
+}

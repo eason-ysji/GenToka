@@ -1,0 +1,12 @@
+embeddings:
+  mode: source
+  per_signal_overrides:
+    output:
+      derived-disruption_soft_ttd:
+        encoder_name: identity
+        encoder_kwargs: {}
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: false

@@ -1,0 +1,131 @@
+{
+  "artifact_id": "task5_1.semantic_transforms",
+  "artifact_revision": "0.4.0",
+  "binding_transform_map": {
+    "goal.equilibrium_lcfs_r": "lcfs_native_contour_to_170",
+    "goal.equilibrium_lcfs_z": "lcfs_native_contour_to_170"
+  },
+  "legacy_binding_transform_map": {},
+  "evidence": {
+    "composite_transform_code": {
+      "path": "third_party/tokamark/src/tokamark/tools/MAST_composite_transform.py",
+      "sha256": "46fb2a109a24d66d979c2a3421cdd3226ef7f38a19e65e651c3654750ea35a5c"
+    },
+    "lcfs_transform_code": {
+      "path": "third_party/tokamark/src/tokamark/tools/transforms/reshape_lcfs_transform.py",
+      "sha256": "8da6ee264e1ae041011151f2dd86cabfba732bfea40be240275ac3d07043ca7e"
+    },
+    "magnetic_fill_code": {
+      "path": "third_party/tokamark/src/tokamark/tools/transforms/fill_profile_with_zeros_imputer_transform.py",
+      "sha256": "9853b0e86cf3972009c6a7e2f913d478c882f0dc60f3543425a5a167a6e6d35b"
+    },
+    "xpoint_transform_code": {
+      "path": "third_party/tokamark/src/tokamark/tools/transforms/clip_non_physical_x_point_transform.py",
+      "sha256": "b5ead2c9d53d339679e7a6da3c14ad479e1498222d332562064439e918c50594"
+    }
+  },
+  "identity_semantics": {
+    "algorithm": "identity",
+    "reference_required": false,
+    "status": "confirmed",
+    "status_reason": "Bindings without a semantic_transform_ref remain in native semantic value and axis space."
+  },
+  "normative": true,
+  "schema": "gentoka.inverse_control.semantic_transform_registry/v1",
+  "status": "provisional",
+  "status_vocabulary": [
+    "confirmed",
+    "provisional",
+    "open"
+  ],
+  "task": {
+    "revision": "0.4.0",
+    "task_id": "task_5-1"
+  },
+  "transforms": {
+    "lcfs_native_contour_to_170": {
+      "algorithm": {
+        "empty_frame_behavior": "emit_170_nan_values",
+        "interpolation": "scipy.ndimage.zoom",
+        "interpolation_order": 1,
+        "output_length": 170,
+        "processing_order": [
+          "form_joint_r_z_finite_mask",
+          "remove_points_not_jointly_finite",
+          "preserve_surviving_raw_sequence_order",
+          "resample_each_coordinate_with_zoom_factor_170_divided_by_valid_point_count"
+        ],
+        "single_point_behavior": "apply_the_same_zoom_rule",
+        "start_point_normalization": "none",
+        "zoom_factor_formula": "170 / valid_point_count"
+      },
+      "algorithm_status": "provisional",
+      "binding_ids": [
+        "goal.equilibrium_lcfs_r",
+        "goal.equilibrium_lcfs_z"
+      ],
+      "dependency_version_status": "open",
+      "input": {
+        "axis": "raw_variable_length_contour_point",
+        "coordinate_pair": [
+          "equilibrium-lcfs_r",
+          "equilibrium-lcfs_z"
+        ],
+        "native_units": "m",
+        "point_count_range_observed": [
+          54,
+          191
+        ],
+        "units_status": "confirmed"
+      },
+      "legacy_conformance": {
+        "current_code_removes_nan_per_coordinate_independently": true,
+        "current_pipeline_applies_scalar_standardization_before_resampling": true,
+        "joint_mask_equivalence_full_corpus_status": "open",
+        "native_transform_then_adapter_normalization_equivalence_status": "open",
+        "status": "open"
+      },
+      "output": {
+        "axis_id": "equilibrium.lcfs_contour_index_170",
+        "axis_kind": "transform_coordinate",
+        "coordinate_count": 170,
+        "native_units": "m",
+        "point_order": "resampled_surviving_raw_sequence_order",
+        "value_space": "semantic_native"
+      },
+      "quality_propagation": {
+        "all_missing_frame_quality": false,
+        "imputed_value_counts_as_observed": false,
+        "joint_r_z_mask_required": true,
+        "quality_rule_id": "equilibrium_lcfs_joint_quality",
+        "status": "provisional"
+      },
+      "semantic_claims": {
+        "cross_shot_point_correspondence": "open",
+        "orientation_consistency": "open_full_corpus",
+        "physical_component_axis": false,
+        "sample32_orientation_reversal_observed": false
+      },
+      "status": "provisional",
+      "status_reason": "The transform is executable and code-qualified, but dependency version, joint-mask legacy equivalence, contour start point and cross-shot correspondence remain open.",
+      "transform_id": "lcfs_native_contour_to_170"
+    },
+    "magnetic_partial_nan_zero_fill_legacy_only": {
+      "algorithm": "replace partial-channel NaN with zero after legacy scalar standardization while retaining all-channel-NaN time columns",
+      "binding_ids": [
+        "state.magnetics_b_field_pol_probe_ccbv_field",
+        "state.magnetics_b_field_pol_probe_obr_field",
+        "state.magnetics_b_field_pol_probe_obv_field",
+        "state.magnetics_b_field_tor_probe_saddle_voltage",
+        "state.magnetics_flux_loop_flux"
+      ],
+      "classification": "legacy_adapter_imputation_not_semantic_native_truth",
+      "imputed_value_counts_as_observed": false,
+      "pre_imputation_mask_available_in_current_pipeline": false,
+      "semantic_transform_ref_allowed": false,
+      "status": "open",
+      "status_reason": "The current pipeline loses the component-level pre-imputation mask; zero must not be interpreted as an observed physical zero.",
+      "transform_id": "magnetic_partial_nan_zero_fill_legacy_only"
+    }
+  }
+}

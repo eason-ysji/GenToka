@@ -1,0 +1,16 @@
+embeddings:
+  mode: source
+  per_signal_overrides:
+    input:
+      equilibrium-minor_radius:
+        encoder_name: identity
+        encoder_kwargs: {}
+    output:
+      derived-disruption_soft_ttd:
+        encoder_name: identity
+        encoder_kwargs: {}
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: false

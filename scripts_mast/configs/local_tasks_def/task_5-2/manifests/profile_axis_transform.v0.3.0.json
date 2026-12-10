@@ -1,0 +1,38 @@
+{
+  "artifact_id": "task5_2.profile_axis_transform",
+  "artifact_revision": "0.3.0",
+  "axis": {
+    "axis_id": "thomson.major_radius_source_order_120",
+    "axis_kind": "transform_coordinate",
+    "coordinate_count": 120,
+    "coordinate_native_units": "m",
+    "coordinate_semantics": "major_radius",
+    "cross_shot_coordinate_value_consistency_status": "open",
+    "order": "source_order",
+    "real_data_requirement": "Each shot/window must retain and qualify its radial coordinate values; a bare 0..119 index is not a physical-axis authority."
+  },
+  "binding_transform_map": {
+    "goal.thomson_scattering_n_e": "thomson_source_order_profile_120",
+    "state.thomson_scattering_n_e": "thomson_source_order_profile_120",
+    "state.thomson_scattering_t_e": "thomson_source_order_profile_120"
+  },
+  "contract_status": "density_to_fuelling_command_definition",
+  "normative": true,
+  "schema": "gentoka.inverse_control.semantic_transform_registry/v1",
+  "status": "open",
+  "task": {
+    "revision": "0.3.0",
+    "task_id": "task_5-2"
+  },
+  "transform": {
+    "algorithm": "preserve exactly 120 source-order Thomson profile coordinates and their component-time pre-imputation finite mask",
+    "axis_id": "thomson.major_radius_source_order_120",
+    "imputed_zero_counts_as_observed": false,
+    "legacy_zero_imputation_accepted_without_pre_imputation_mask": false,
+    "pre_imputation_mask_availability_status": "required_fail_closed",
+    "real_data_materialization_behavior_when_axis_or_mask_missing": "reject",
+    "synthetic_conformance_allowed": true,
+    "transform_id": "thomson_source_order_profile_120",
+    "status_reason": "Revision 0.3 conditions on sparse paired n_e through a 0.10 component-time availability gate; missing masks remain invalid and are never converted into observed zeros."
+  }
+}

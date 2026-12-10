@@ -1,0 +1,87 @@
+{
+  "artifact_id": "task5-2.signal_stats",
+  "artifact_revision": "0.4.0",
+  "cohort": {
+    "base_outlier_manifest_path": "third_party/tokamark/src/MAST_tools/metadata/dict_outlier_metadata.yaml",
+    "base_outlier_manifest_sha256": "c6378e65ac495787c537cee51fe3278c09b07a3eba2d6a526dbc1a220d84d3f9",
+    "outlier_overlay_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/outlier_overlay.v1.0.0.yaml",
+    "outlier_overlay_sha256": "fb998c23da6fd569c99be4215272660a41dbde337a7284bdb3d25d26676a917a",
+    "signal_excluded_shot_count": 0,
+    "signal_excluded_shot_ids": [],
+    "split": "train",
+    "split_manifest_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.npy",
+    "split_manifest_sha256": "70288e0980621226a14c837d99b9cf082e90ecd54a77cbfffcaa8ed9ab65e553",
+    "split_protocol_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.json",
+    "split_protocol_sha256": "c9b042fe476f437e1328222943e8cd42c682fa22a9163bcd70668ec1155b56c5",
+    "train_shot_count_before_signal_exclusions": 8963
+  },
+  "method": {
+    "finite_only": true,
+    "imputation": "none",
+    "population_variance_ddof": 0,
+    "value_clipping": "none",
+    "value_space": "raw_native"
+  },
+  "schema": "gentoka.inverse_control.signal_stats_override/v1",
+  "signals": {
+    "gas_injection-valve_voltage": {
+      "accepted_train_shots": 6637,
+      "component_ids": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "finite_count": [
+        15080508,
+        15080508,
+        15076801,
+        15062347,
+        15080508,
+        15080508,
+        15072947,
+        15080508,
+        15080508,
+        15080508,
+        15080508,
+        15078064
+      ],
+      "mean": [
+        5.756362440735631,
+        7.930788275124148,
+        6.82408284413366,
+        5.343635252945934,
+        -8.698318192403097,
+        -8.36128887857752,
+        -8.388641451003133,
+        -8.279620421246443,
+        -7.66846422576295,
+        -8.450160830006487,
+        1.872196236140432,
+        1.9960050457048333
+      ],
+      "std": [
+        49.85596834247091,
+        51.28405804327804,
+        50.46638916512202,
+        49.1239996626317,
+        21.802175954400177,
+        21.700279565192833,
+        21.436602637833538,
+        23.09389925767983,
+        22.943816287481596,
+        21.053545730090054,
+        40.93540592117201,
+        41.10576259744408
+      ]
+    }
+  }
+}

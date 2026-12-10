@@ -1,0 +1,245 @@
+{
+  "artifact_id": "task5_1.binding_quality_rules",
+  "artifact_revision": "0.5.0",
+  "binding_rule_map": {
+    "goal.equilibrium_lcfs_r": "equilibrium_lcfs_joint_quality",
+    "goal.equilibrium_lcfs_z": "equilibrium_lcfs_joint_quality",
+    "goal.pf_active_coil_current": "pf_current_command_aligned_quality",
+    "goal.pf_active_solenoid_current": "pf_solenoid_native_quality",
+    "goal.summary_ip": "summary_ip_native_quality",
+    "history.pf_active_coil_voltage": "pf_voltage_native_quality",
+    "history.summary_power_nbi": "nbi_plasma_coupled_summary_quality",
+    "state.magnetics_b_field_pol_probe_ccbv_field": "magnetic_profile_pre_imputation_quality",
+    "state.magnetics_b_field_pol_probe_obr_field": "magnetic_profile_pre_imputation_quality",
+    "state.magnetics_b_field_pol_probe_obv_field": "magnetic_profile_pre_imputation_quality",
+    "state.magnetics_b_field_tor_probe_saddle_voltage": "magnetic_profile_pre_imputation_quality",
+    "state.magnetics_flux_loop_flux": "magnetic_profile_pre_imputation_quality",
+    "state.pf_active_coil_current": "pf_current_native_quality",
+    "state.pf_active_solenoid_current": "pf_solenoid_native_quality",
+    "state.summary_ip": "summary_ip_native_quality",
+    "target.pf_active_coil_voltage": "pf_voltage_native_quality"
+  },
+  "common_invariants": {
+    "condition_requires": [
+      "observed",
+      "quality"
+    ],
+    "imputed_value_counts_as_observed": false,
+    "inference_generation_requires_target_observed": false,
+    "mask_granularity": "component_time",
+    "observed_definition": "source element is present and sampling alignment succeeds",
+    "presence_alignment_separate_from_quality": true,
+    "quality_definition": "binding rule evaluates true independently of presence/alignment",
+    "supervision_requires": [
+      "generation",
+      "observed",
+      "quality"
+    ]
+  },
+  "evidence": {
+    "outlier_manifest": {
+      "path": "third_party/tokamark/src/MAST_tools/metadata/dict_outlier_metadata.yaml",
+      "sha256": "c6378e65ac495787c537cee51fe3278c09b07a3eba2d6a526dbc1a220d84d3f9"
+    },
+    "task5_data_protocol": {
+      "outlier_overlay": {
+        "path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/outlier_overlay.v1.0.0.yaml",
+        "sha256": "fb998c23da6fd569c99be4215272660a41dbde337a7284bdb3d25d26676a917a"
+      },
+      "pretrain_aligned_split": {
+        "manifest_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.npy",
+        "manifest_sha256": "70288e0980621226a14c837d99b9cf082e90ecd54a77cbfffcaa8ed9ab65e553",
+        "protocol_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.json",
+        "protocol_sha256": "c9b042fe476f437e1328222943e8cd42c682fa22a9163bcd70668ec1155b56c5"
+      },
+      "signal_stats": {
+        "path": "scripts_mast/configs/local_tasks_def/task_5-1/manifests/signal_stats.v0.5.0.json",
+        "sha256": "14e22b98f014a41034a61e2b73043bb4deba1e1ea1d89d8d1a868065300779ed"
+      }
+    },
+    "source_dataset_loader": {
+      "path": "third_party/tokamark/src/MAST_tools/MAST_dataset.py",
+      "sha256": "9799b6988167c552854b9152b3dab74b4227a62fb070e47aa79c67ed6c020845"
+    },
+    "signal_registry": {
+      "scope": "MAST signal inventory and documented quality and unit uncertainties."
+    }
+  },
+  "normative": true,
+  "rule_resolution": {
+    "lookup_key": "binding_id",
+    "missing_binding_behavior": "reject_contract",
+    "unknown_rule_field_behavior": "reject_manifest"
+  },
+  "rules": {
+    "equilibrium_identity_quality": {
+      "component_time_rule": [
+        "source_value_is_finite",
+        "equilibrium_ip_rating_exists",
+        "equilibrium_ip_rating_is_not_zero",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "full_finite_coverage_status": "open",
+      "open_unit_bindings": [
+        "goal.equilibrium_beta_normal",
+        "goal.equilibrium_beta_pol",
+        "goal.equilibrium_beta_tor",
+        "goal.equilibrium_elongation",
+        "goal.equilibrium_elongation_axis",
+        "goal.equilibrium_q95",
+        "goal.equilibrium_triangularity_lower",
+        "goal.equilibrium_triangularity_upper"
+      ],
+      "required_binding_eligible": false,
+      "rule_id": "equilibrium_identity_quality",
+      "status": "open",
+      "status_reason": "Full finite coverage is unavailable and several bindings have unknown or physically suspect units."
+    },
+    "equilibrium_lcfs_joint_quality": {
+      "component_time_rule": [
+        "equilibrium_ip_rating_exists",
+        "equilibrium_ip_rating_is_not_zero",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay",
+        "raw_r_and_raw_z_are_jointly_finite_before_resampling",
+        "resampled_r_and_resampled_z_are_jointly_finite"
+      ],
+      "empty_contour_behavior": "all_output_components_quality_false",
+      "full_finite_coverage_status": "open",
+      "joint_mask_required": true,
+      "legacy_independent_nan_removal_equivalence_status": "open",
+      "required_binding_eligible": false,
+      "rule_id": "equilibrium_lcfs_joint_quality",
+      "status": "provisional",
+      "status_reason": "This rule uses the joint contour mask; full-corpus quality and equivalence to the independent-NaN transform are not established."
+    },
+    "equilibrium_xpoint_quality_open": {
+      "component_time_rule": [
+        "source_value_is_finite",
+        "equilibrium_ip_rating_exists",
+        "equilibrium_ip_rating_is_not_zero",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay",
+        "absolute_value_is_not_greater_than_2"
+      ],
+      "component_order_status": "open",
+      "full_finite_coverage_status": "open",
+      "required_binding_eligible": false,
+      "rule_id": "equilibrium_xpoint_quality_open",
+      "status": "open",
+      "status_reason": "The code threshold is known, but units, physical threshold authority and corpus-wide component order are open.",
+      "threshold_basis_status": "open",
+      "units_status": "open"
+    },
+    "magnetic_profile_pre_imputation_quality": {
+      "component_time_rule": [
+        "source_value_is_finite_before_any_imputation",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "current_pipeline_preserves_pre_imputation_mask": false,
+      "full_finite_coverage_status": "open",
+      "imputed_zero_quality": false,
+      "required_binding_eligible": false,
+      "rule_id": "magnetic_profile_pre_imputation_quality",
+      "status": "open",
+      "status_reason": "The legacy zero-fill path discards the pre-imputation component mask; a zero-filled value cannot be treated as observed quality data."
+    },
+    "pf_current_native_quality": {
+      "component_time_rule": [
+        "source_value_is_finite",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "corpus_component_consistency_status": "open",
+      "full_finite_coverage_status": "open",
+      "required_binding_eligible": false,
+      "rule_id": "pf_current_native_quality",
+      "status": "open"
+    },
+    "pf_solenoid_native_quality": {
+      "component_time_rule": [
+        "source_value_is_finite",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "full_finite_coverage_status": "open",
+      "required_binding_eligible": false,
+      "rule_id": "pf_solenoid_native_quality",
+      "status": "open"
+    },
+    "pf_voltage_native_quality": {
+      "component_time_rule": [
+        "source_value_is_finite",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "corpus_component_consistency_status": "confirmed_four_named_channels",
+      "full_finite_coverage_status": "finite_only_train_statistics_confirmed",
+      "hardware_bound_source": null,
+      "no_clipping": true,
+      "outlier_action": "mark_whole_shot_signal_absent_in_all_splits",
+      "outlier_overlay_excluded_shots": [
+        27882,
+        28235,
+        28311,
+        28313,
+        28314
+      ],
+      "required_binding_eligible": true,
+      "rule_id": "pf_voltage_native_quality",
+      "sampled_extrema_are_hardware_bounds": false,
+      "status": "provisional_frozen"
+    },
+    "summary_ip_native_quality": {
+      "component_time_rule": [
+        "source_value_is_finite",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "full_finite_coverage_status": "open",
+      "required_binding_eligible": false,
+      "rule_id": "summary_ip_native_quality",
+      "status": "open",
+      "units_status": "provisional"
+    },
+    "pf_current_command_aligned_quality": {
+      "component_time_rule": [
+        "source_value_is_finite",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "selector_id": "pf_current.command_aligned_candidate",
+      "excluded_components": [
+        "AMC_P3L FEED CURRENT",
+        "AMC_P3U FEED CURRENT"
+      ],
+      "corpus_component_consistency_status": "open",
+      "eligibility_scope": "policy_selected_windows_with_observed_and_quality_masks",
+      "full_finite_coverage_status": "open",
+      "required_binding_eligible": true,
+      "rule_id": "pf_current_command_aligned_quality",
+      "status": "provisional",
+      "status_reason": "The required goal is restricted to the P2/P4/P5 command-aligned selector; window-level observed and quality masks still fail closed."
+    },
+    "nbi_plasma_coupled_summary_quality": {
+      "activity_threshold_is_quality_rule": false,
+      "component_time_rule": [
+        "source_value_is_finite",
+        "shot_signal_is_not_listed_in_base_or_task5_outlier_overlay"
+      ],
+      "full_value_scan_status": "confirmed",
+      "negative_value_behavior": "retain_with_diagnostic_tag_not_automatic_quality_rejection",
+      "negative_value_semantics_status": "open",
+      "primary_command_target_eligible": false,
+      "required_binding_eligible": false,
+      "rule_id": "nbi_plasma_coupled_summary_quality",
+      "status": "provisional",
+      "status_reason": "Finite-value coverage is audited, but negative-value semantics remain open; this plasma-coupled power summary is history context only."
+    }
+  },
+  "schema": "gentoka.inverse_control.binding_quality_rules/v1",
+  "status": "open",
+  "status_vocabulary": [
+    "confirmed",
+    "provisional",
+    "provisional_frozen",
+    "open"
+  ],
+  "task": {
+    "revision": "0.5.0",
+    "task_id": "task_5-1"
+  }
+}

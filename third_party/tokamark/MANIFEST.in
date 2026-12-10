@@ -1,0 +1,3 @@
+include README.md LICENSE.md pyproject.toml
+recursive-include src *.py *.yaml *.csv
+global-exclude *.py[cod]

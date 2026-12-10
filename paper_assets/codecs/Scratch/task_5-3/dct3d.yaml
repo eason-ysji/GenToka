@@ -1,0 +1,248 @@
+embeddings:
+  per_signal_overrides:
+    input:
+      soft_x_rays-horizontal_cam_lower:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/input_soft_x_rays-horizontal_cam_lower.npy
+          coeff_shape:
+          - 18
+          - 1
+          - 250
+          num_coeffs: 550
+          explained_energy: 0.9990001650091441
+          dim_distribution:
+            unique_h: 18
+            unique_w: 1
+            unique_t: 127
+          tuning_info:
+            target_energy: 0.999
+            k_target: 550
+            guardrail_min_k: 27
+            k_after_guardrails: 550
+            k_final: 550
+            n_windows: 84659
+            max_budget: 4096
+            flags: []
+      soft_x_rays-horizontal_cam_upper:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/input_soft_x_rays-horizontal_cam_upper.npy
+          coeff_shape:
+          - 18
+          - 1
+          - 250
+          num_coeffs: 2209
+          explained_energy: 0.9990002767807306
+          dim_distribution:
+            unique_h: 18
+            unique_w: 1
+            unique_t: 250
+          tuning_info:
+            target_energy: 0.999
+            k_target: 2209
+            guardrail_min_k: 30
+            k_after_guardrails: 2209
+            k_final: 2209
+            n_windows: 84659
+            max_budget: 4096
+            flags: []
+      spectrometer_visible-filter_spectrometer_dalpha_voltage:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/input_spectrometer_visible-filter_spectrometer_dalpha_voltage.npy
+          coeff_shape:
+          - 3
+          - 1
+          - 250
+          num_coeffs: 184
+          explained_energy: 0.9990006389400715
+          dim_distribution:
+            unique_h: 3
+            unique_w: 1
+            unique_t: 72
+          tuning_info:
+            target_energy: 0.999
+            k_target: 184
+            guardrail_min_k: 10
+            k_after_guardrails: 184
+            k_final: 184
+            n_windows: 92320
+            max_budget: 4096
+            flags: []
+      thomson_scattering-n_e:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/input_thomson_scattering-n_e.npy
+          coeff_shape:
+          - 120
+          - 1
+          - 1
+          num_coeffs: 114
+          explained_energy: 0.9991591560300632
+          dim_distribution:
+            unique_h: 114
+            unique_w: 1
+            unique_t: 1
+          tuning_info:
+            target_energy: 0.999
+            k_target: 114
+            guardrail_min_k: 10
+            k_after_guardrails: 114
+            k_final: 114
+            n_windows: 59570
+            max_budget: 4096
+            flags: []
+      thomson_scattering-t_e:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/input_thomson_scattering-t_e.npy
+          coeff_shape:
+          - 120
+          - 1
+          - 1
+          num_coeffs: 115
+          explained_energy: 0.999153828519145
+          dim_distribution:
+            unique_h: 115
+            unique_w: 1
+            unique_t: 1
+          tuning_info:
+            target_energy: 0.999
+            k_target: 115
+            guardrail_min_k: 10
+            k_after_guardrails: 115
+            k_final: 115
+            n_windows: 59570
+            max_budget: 4096
+            flags: []
+    actuator:
+      gas_injection-total_injected:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/actuator_gas_injection-total_injected.npy
+          coeff_shape:
+          - 1
+          - 1
+          - 20
+          num_coeffs: 5
+          explained_energy: 0.999999900338401
+          dim_distribution:
+            unique_h: 1
+            unique_w: 1
+            unique_t: 5
+          tuning_info:
+            target_energy: 0.999
+            k_target: 1
+            guardrail_min_k: 5
+            k_after_guardrails: 5
+            k_final: 5
+            n_windows: 99307
+            max_budget: 4096
+            flags:
+            - guardrail_up
+      pulse_schedule-i_plasma:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/actuator_pulse_schedule-i_plasma.npy
+          coeff_shape:
+          - 1
+          - 1
+          - 20
+          num_coeffs: 5
+          explained_energy: 0.9999401782303351
+          dim_distribution:
+            unique_h: 1
+            unique_w: 1
+            unique_t: 5
+          tuning_info:
+            target_energy: 0.999
+            k_target: 1
+            guardrail_min_k: 5
+            k_after_guardrails: 5
+            k_final: 5
+            n_windows: 120641
+            max_budget: 4096
+            flags:
+            - guardrail_up
+      pulse_schedule-n_e_line:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/actuator_pulse_schedule-n_e_line.npy
+          coeff_shape:
+          - 1
+          - 1
+          - 20
+          num_coeffs: 5
+          explained_energy: 0.9999820541983316
+          dim_distribution:
+            unique_h: 1
+            unique_w: 1
+            unique_t: 5
+          tuning_info:
+            target_energy: 0.999
+            k_target: 1
+            guardrail_min_k: 5
+            k_after_guardrails: 5
+            k_final: 5
+            n_windows: 120641
+            max_budget: 4096
+            flags:
+            - guardrail_up
+      summary-power_nbi:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/actuator_summary-power_nbi.npy
+          coeff_shape:
+          - 1
+          - 1
+          - 20
+          num_coeffs: 5
+          explained_energy: 0.9991803140084363
+          dim_distribution:
+            unique_h: 1
+            unique_w: 1
+            unique_t: 5
+          tuning_info:
+            target_energy: 0.999
+            k_target: 5
+            guardrail_min_k: 5
+            k_after_guardrails: 5
+            k_final: 5
+            n_windows: 85622
+            max_budget: 4096
+            flags: []
+    output:
+      gas_injection-valve_voltage:
+        encoder_name: dct3d
+        encoder_kwargs:
+          selection_mode: rank
+          coeff_indices_path: dct3d_indices/output_gas_injection-valve_voltage.npy
+          coeff_shape:
+          - 6
+          - 1
+          - 200
+          num_coeffs: 308
+          explained_energy: 0.9990007333565228
+          dim_distribution:
+            unique_h: 6
+            unique_w: 1
+            unique_t: 164
+          tuning_info:
+            target_energy: 0.999
+            k_target: 308
+            guardrail_min_k: 11
+            k_after_guardrails: 308
+            k_final: 308
+            n_windows: 5467
+            max_budget: 4096
+            flags: []

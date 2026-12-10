@@ -1,0 +1,66 @@
+seed: 54
+cuda_device: null
+runtime:
+  debug_logging: false
+data:
+  local: true
+  local_path: data/tokamark_v1
+  discover_shots_from_local_zarr: false
+  local_zarr_split:
+    split_manifest_path: null
+    generation_seed: null
+    train_fraction: 0.8
+    val_fraction: 0.1
+    test_fraction: 0.1
+  explicit_shots_train: null
+  explicit_shots_val: null
+  explicit_shots_test: null
+  subset_of_shots: null
+  skip_shot_on_load_failure: true
+  keep_output_native: true  # Preserve the target samples used to score decoded predictions.
+  keep_native_chunks: false
+  cache:
+    enable: false
+    dtype: float16
+    output_native_dtype: float16
+    preload: never
+    num_workers: 16
+    prefetch_factor: 2
+    persistent:
+      enable: false
+      cache_dir: runs/window_cache
+      read: true
+      write: none
+      nice: 10
+    max_windows:
+      train: null
+      val: null
+  split_file_path: third_party/tokamark/src/tokamark/metadata/TokaMark_data_splits.csv
+preprocess:
+  valid_windows:
+    min_valid_inputs_actuators: 1
+    min_valid_outputs: 1
+    min_valid_chunks: 1
+    window_stride_sec: null  # Keep the task's window grid without imposing extra spacing.
+loader:
+  batch_size: 512
+  num_workers: 16
+  drop_last: false
+  batches_per_epoch: null
+eval:
+  amp:
+    enable: true
+  drop:
+    inputs: null
+    actuators: null
+    outputs: null
+  compute_metrics:
+    per_task: true
+    per_shot: true
+    per_window: false
+    per_timestamp: false
+  traces:
+    enable: false
+    n_max: 2
+    signals: null
+    times_indexes: null

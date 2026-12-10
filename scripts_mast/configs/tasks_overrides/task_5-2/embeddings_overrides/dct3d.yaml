@@ -1,0 +1,25 @@
+# Reuse the supervised representation path: source codecs for history signals
+# already present in pretraining, identity chunks for the paired future density
+# goal and the new gas-command history, and output-only DCT tuning for future
+# gas-valve voltage.  The gas command needs an explicit local codec because it
+# is not part of the pretraining actuator vocabulary.  This does not introduce
+# a model algorithm or a controller-quality claim.
+
+embeddings:
+  mode: source
+  per_signal_overrides:
+    actuator:
+      thomson_scattering-n_e: &goal_identity
+        encoder_name: identity
+        encoder_kwargs: {}
+      gas_injection-valve_voltage: *goal_identity
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: true
+    objective:
+      thresholds:
+        output: 0.999
+      max_budget:
+        output: 4096

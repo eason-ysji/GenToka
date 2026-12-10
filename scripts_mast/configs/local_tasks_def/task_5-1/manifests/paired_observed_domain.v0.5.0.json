@@ -1,0 +1,58 @@
+{
+  "schema": "gentoka.inverse_control.reachability_domain/v1",
+  "artifact_id": "task5_1.paired_observed_domain",
+  "artifact_revision": "0.5.0",
+  "normative": true,
+  "task": {
+    "task_id": "task_5-1",
+    "revision": "0.5.0"
+  },
+  "goal_semantics": "paired_observed",
+  "binding_ids": [
+    "goal.equilibrium_lcfs_r",
+    "goal.equilibrium_lcfs_z",
+    "goal.pf_active_coil_current",
+    "goal.pf_active_solenoid_current",
+    "goal.summary_ip"
+  ],
+  "domain": {
+    "scope": "paired_observed_support",
+    "membership_rule": [
+      "goal_origin_is_same_shot_paired_future_observation",
+      "goal_window_identity_matches_receiver_shot_id_and_t_cut_tick",
+      "goal_binding_and_component_time_identity_match_the_contract",
+      "observed_mask_and_binding_quality_rule_are_satisfied_for_each_required_element"
+    ],
+    "numeric_box_bounds": null,
+    "status": "provisional",
+    "status_reason": "The command-aligned PF current, solenoid current and Ip core plus optional paired-observed LCFS coordinates are frozen; no arbitrary-reference or axis-z reachability is claimed."
+  },
+  "counterfactual_support": {
+    "requested_reference_supported": false,
+    "arbitrary_desired_reference_supported": false,
+    "counterfactual_reachability_claim": false,
+    "status": "confirmed"
+  },
+  "out_of_domain_behavior": {
+    "contract_default": "reject",
+    "silent_clipping_or_projection": false
+  },
+  "evidence": {
+    "binding_quality_rules": {
+      "artifact_id": "task5_1.binding_quality_rules",
+      "version": "0.5.0",
+      "sha256": "b4911276f81d264d901156e718cb0d776fc987df6357f95744312bc68389a95f"
+    },
+    "pretrain_aligned_split": {
+      "protocol_path": "scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.json",
+      "protocol_sha256": "c9b042fe476f437e1328222943e8cd42c682fa22a9163bcd70668ec1155b56c5"
+    }
+  },
+  "claims": {
+    "causal_effect_estimate": false,
+    "counterfactual_reachability_validated": false,
+    "closed_loop_validated": false,
+    "hardware_safety_validated": false,
+    "deployment_applicable": false
+  }
+}

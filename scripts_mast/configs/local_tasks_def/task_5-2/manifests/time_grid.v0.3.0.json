@@ -1,0 +1,174 @@
+{
+  "anchor": {
+    "name": "t_cut",
+    "status": "confirmed"
+  },
+  "artifact_id": "task5_2.time_grid",
+  "artifact_revision": "0.3.0",
+  "binding_group_windows": {
+    "density_profile_goal_50ms": {
+      "end_s": 0.05,
+      "start_s": 0
+    },
+    "gas_command_history_150ms": {
+      "end_s": 0,
+      "start_s": -0.15
+    },
+    "gas_command_target_50ms": {
+      "end_s": 0.05,
+      "start_s": 0
+    },
+    "profile_history_5ms": {
+      "end_s": 0,
+      "start_s": -0.005
+    }
+  },
+  "candidate_cut_grid": {
+    "origin_s": 0,
+    "origin_status": "provisional",
+    "stride_s": 0.001,
+    "stride_ticks": 1000
+  },
+  "canonical_tick": {
+    "identity_fields": [
+      "shot_id",
+      "t_cut_tick"
+    ],
+    "integer_type": "signed_int64",
+    "seconds_formula": "tick / tick_hz",
+    "tick_hz": 1000000,
+    "tick_period_s": 0.000001
+  },
+  "causal_delay": {
+    "goal_delay_s": 0,
+    "goal_delay_ticks": 0,
+    "physical_optimality_status": "open",
+    "selection_by_inverse_model_score_allowed": false,
+    "status": "provisional_frozen",
+    "target_delay_s": 0,
+    "target_delay_ticks": 0
+  },
+  "contract_status": "density_to_fuelling_command_definition",
+  "interval_convention": "left_closed_right_open",
+  "normative": true,
+  "sampling": {
+    "alignment": "nearest",
+    "binding_overrides": {
+      "goal.thomson_scattering_n_e": {
+        "source_dt_s": 0.005,
+        "tolerance_s": 0.0025
+      },
+      "state.magnetics_b_field_pol_probe_ccbv_field": {
+        "source_dt_s": 0.0002,
+        "tolerance_s": 0.0001
+      },
+      "state.magnetics_b_field_pol_probe_obr_field": {
+        "source_dt_s": 0.0002,
+        "tolerance_s": 0.0001
+      },
+      "state.magnetics_b_field_pol_probe_obv_field": {
+        "source_dt_s": 0.0002,
+        "tolerance_s": 0.0001
+      },
+      "state.magnetics_b_field_tor_probe_saddle_voltage": {
+        "source_dt_s": 0.00002,
+        "tolerance_s": 0.00001
+      },
+      "state.magnetics_flux_loop_flux": {
+        "source_dt_s": 0.0002,
+        "tolerance_s": 0.0001
+      },
+      "state.thomson_scattering_n_e": {
+        "source_dt_s": 0.005,
+        "tolerance_s": 0.0025
+      },
+      "state.thomson_scattering_t_e": {
+        "source_dt_s": 0.005,
+        "tolerance_s": 0.0025
+      }
+    },
+    "boundary": "pad_missing",
+    "default_source_dt_s": 0.00025,
+    "default_tolerance_s": 0.000125,
+    "missing_or_outside_tolerance_behavior": "observed_false_and_nan_value",
+    "tolerance_rule": "one_half_of_the_declared_source_sample_period"
+  },
+  "schema": "gentoka.inverse_control.time_grid/v1",
+  "signal_sample_periods": {
+    "dense_250us": {
+      "dt_s": 0.00025,
+      "dt_status": "confirmed",
+      "dt_ticks": 250,
+      "signals": [
+        "gas_injection-total_injected",
+        "gas_injection-valve_voltage",
+        "interferometer-n_e_line",
+        "pf_active-coil_current",
+        "pf_active-solenoid_current",
+        "pulse_schedule-i_plasma",
+        "pulse_schedule-n_e_line",
+        "summary-ip",
+        "summary-power_nbi"
+      ]
+    },
+    "magnetic_200us": {
+      "dt_s": 0.0002,
+      "dt_status": "confirmed",
+      "dt_ticks": 200,
+      "signals": [
+        "magnetics-b_field_pol_probe_ccbv_field",
+        "magnetics-b_field_pol_probe_obr_field",
+        "magnetics-b_field_pol_probe_obv_field",
+        "magnetics-flux_loop_flux"
+      ]
+    },
+    "profile": {
+      "dt_s": 0.005,
+      "dt_status": "confirmed",
+      "dt_ticks": 5000,
+      "signals": [
+        "thomson_scattering-n_e",
+        "thomson_scattering-t_e"
+      ]
+    },
+    "saddle_20us": {
+      "dt_s": 0.00002,
+      "dt_status": "confirmed",
+      "dt_ticks": 20,
+      "signals": [
+        "magnetics-b_field_tor_probe_saddle_voltage"
+      ]
+    }
+  },
+  "slot_windows": {
+    "control_history": {
+      "end_s": 0,
+      "end_tick": 0,
+      "start_s": -0.15,
+      "start_tick": -150000
+    },
+    "control_target": {
+      "end_s": 0.05,
+      "end_tick": 50000,
+      "start_s": 0,
+      "start_tick": 0
+    },
+    "goal": {
+      "end_s": 0.05,
+      "end_tick": 50000,
+      "start_s": 0,
+      "start_tick": 0
+    },
+    "state_history": {
+      "end_s": 0,
+      "end_tick": 0,
+      "start_s": -0.15,
+      "start_tick": -150000
+    }
+  },
+  "status": "provisional_frozen",
+  "task": {
+    "revision": "0.3.0",
+    "task_id": "task_5-2"
+  }
+}

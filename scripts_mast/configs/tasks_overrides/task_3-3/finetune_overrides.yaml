@@ -1,0 +1,8 @@
+preprocess:
+  valid_windows:
+    window_stride_sec: 0.01
+  trim_chunks:
+    max_chunks: 50
+    max_chunks_by_role:
+      input: 30
+      actuator: 31

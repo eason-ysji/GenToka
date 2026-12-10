@@ -1,0 +1,148 @@
+seed: 54
+runtime:
+  debug_logging: false
+data:
+  local: true
+  local_path: data/tokamark_v1
+  discover_shots_from_local_zarr: false
+  local_zarr_split:
+    split_manifest_path: null
+    generation_seed: null
+    train_fraction: 0.8
+    val_fraction: 0.1
+    test_fraction: 0.1
+  explicit_shots_train: null
+  explicit_shots_val: null
+  explicit_shots_test: null
+  subset_of_shots: null
+  skip_shot_on_load_failure: true
+  keep_output_native: false
+  keep_native_chunks: false
+  cache:
+    enable: false
+    dtype: float16
+    output_native_dtype: float16
+    num_workers: 16
+    prefetch_factor: 2
+    persistent:
+      enable: false
+      cache_dir: runs/window_cache
+      read: true
+      write: none
+      nice: 10
+    max_windows:
+      train: null
+      val: null
+  split_file_path: third_party/tokamark/src/tokamark/metadata/TokaMark_data_splits.csv
+preprocess:
+  chunk:
+    # Duration in seconds of each signal chunk passed to its codec.
+    chunk_length: 0.005
+    stride: null
+  trim_chunks:
+    max_chunks: 50
+  valid_windows:
+    min_valid_inputs_actuators: 1
+    min_valid_outputs: 1
+    min_valid_chunks: 1
+    window_stride_sec: 0.005  # Minimum spacing between retained windows from the same shot.
+embeddings:
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: false
+    guardrails:
+      enable: true
+collate:
+  p_drop_inputs: 0.1
+  p_drop_inputs_overrides: {}
+  p_drop_outputs: 0.0
+  p_drop_outputs_overrides: {}
+  p_drop_actuators: 0.0
+  p_drop_actuators_overrides: {}
+  p_drop_inputs_chunks: 0.1
+  p_drop_actuators_chunks: 0.0
+loader:
+  batch_size: 512
+  num_workers: 8
+  shuffle_train: true
+  drop_last: true
+  batches_per_epoch: null
+model:
+  backbone:
+    d_model: 384
+    n_layers: 12
+    n_heads: 6
+    dim_ff: 1536
+    dropout: 0.0
+    activation: relu
+    preset: latte-s
+    token_attention: full
+    conditioning: timestep
+    type: latte_token
+    block_style: adaln
+    init_mode: zero
+    attention_mode: math
+    mlp_ratio: 4.0
+  output_adapters:
+    hidden_dim:
+      default: 0
+      bucketed:
+        enable: false
+        rules: []
+      manual: {}
+  diffusion_context_encoder:
+    native_branch:
+      enabled: false
+      native_only: false
+train:
+  resume: false
+  checkpoint_every_epochs: 10
+  early_stop:
+    patience: 0
+    delta: 0.0
+  amp:
+    enable: true
+  loss:
+    output_weights: {}
+  optimizer:
+    use_adamw: true
+  stages:
+  - name: pretrain_main
+    epochs: 250
+    scheduler:
+      grad_accum_steps: 1
+      warmup_steps_fraction: 0.02
+    optimizer:
+      lr:
+        token_encoder: 0.001
+        backbone: 0.0005
+        modality_heads: 0.001
+        output_adapters: 0.001
+      wd:
+        token_encoder: 0.01
+        backbone: 0.01
+        modality_heads: 0.01
+        output_adapters: 0.01
+    freeze:
+      token_encoder: false
+      backbone: false
+      modality_heads: false
+      output_adapters: false
+  save_latest_every_epochs: 5
+diffusion:
+  num_timesteps: 1000
+  beta_schedule: cosine
+  objective: v
+  validation:
+    sampled_nrmse: true
+    sampled_nrmse_windows: 3000
+    sampled_nrmse_sample_steps: 2
+    sampled_nrmse_seed: 314159
+    every_epochs: 2
+  output_normalization:
+    # Fit one scale per output signal in coefficient space after signal preprocessing.
+    mode: signal_scalar
+    std_floor: 1.0e-06
+    log_interval: 50000

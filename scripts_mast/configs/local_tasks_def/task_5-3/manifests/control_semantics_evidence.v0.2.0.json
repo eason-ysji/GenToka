@@ -1,0 +1,110 @@
+{
+  "artifact_id": "task5_3.control_semantics_evidence",
+  "artifact_revision": "0.2.0",
+  "claims": {
+    "gas_injection-total_injected": {
+      "control_kind": "response_proxy",
+      "evidence_status": "supported",
+      "included_in_control_history": true,
+      "included_in_control_target": false,
+      "intervenability_claim": "observational_only",
+      "native_units": "count"
+    },
+    "gas_injection-valve_voltage": {
+      "control_kind": "command",
+      "evidence_status": "candidate",
+      "generated_components": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G11",
+        "G12"
+      ],
+      "hardware_dispatch_interface_verified": false,
+      "included_in_control_history": true,
+      "included_in_control_target": true,
+      "intervenability_claim": "command_like_candidate",
+      "native_units": "V",
+      "required_exact_source_axis": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "sampled_label": "pcs fpcommand vector",
+      "source_axis_mismatch_behavior": "mark_absent"
+    },
+    "pulse_schedule-i_plasma": {
+      "control_kind": "request",
+      "evidence_status": "supported",
+      "included_in_control_history": true,
+      "included_in_control_target": false,
+      "intervenability_claim": "command_like_candidate",
+      "native_units": "A"
+    },
+    "pulse_schedule-n_e_line": {
+      "control_kind": "request",
+      "evidence_status": "supported",
+      "included_in_control_history": true,
+      "included_in_control_target": false,
+      "intervenability_claim": "command_like_candidate",
+      "native_units": "1 / m ** 2"
+    },
+    "summary-power_nbi": {
+      "control_kind": "response_proxy",
+      "evidence_status": "supported",
+      "included_in_control_history": true,
+      "included_in_control_target": false,
+      "intervenability_claim": "observational_only",
+      "native_units": "W"
+    }
+  },
+  "contract_status": "dalpha_to_fuelling_command_definition",
+  "evidence": {
+    "task5_2_exact_gas_control_evidence": {
+      "artifact_id": "task5_2.control_semantics_evidence",
+      "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/control_semantics_evidence.v0.3.0.json",
+      "sha256": "86efe260c60bcd18f4d4ff558d157df3b1f81e3122835f8d8edfa5b04a493058",
+      "version": "0.3.0"
+    },
+    "task5_2_exact_gas_axis": {
+      "artifact_id": "task5_2.component_axis_catalog",
+      "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/component_axis_catalog.v0.3.0.json",
+      "sha256": "bed0f4a034dbd949f99d0f0e35cc97558d0498a222e7cf5367b700d248344078",
+      "version": "0.3.0"
+    },
+    "task5_2_train_stats": {
+      "artifact_id": "task5-2.signal_stats",
+      "path": "scripts_mast/configs/local_tasks_def/task_5-2/manifests/signal_stats.v0.4.0.json",
+      "sha256": "9b81c0bf60cc7643c9426a8b49df119c3e29e85c4d29e64ddef7a4d46a8beec2",
+      "version": "0.4.0"
+    }
+  },
+  "normative": true,
+  "parent_config_canonical_sha256": {
+    "task_3-2": "b58b5bda7e1867fb4aee2e57ac1f9c4f9c0383731acf6685a8f8516db200235f"
+  },
+  "schema": "gentoka.inverse_control.control_semantics_evidence/v1",
+  "status": "provisional_frozen",
+  "task": {
+    "revision": "0.2.0",
+    "task_id": "task_5-3"
+  },
+  "unsupported_claims": [
+    "schedule_is_a_future_actuator_target",
+    "nbi_power_is_a_command",
+    "integrated_gas_count_is_a_valve_or_flow_command",
+    "fpcommand_is_verified_hardware_dispatch_or_applied_voltage",
+    "dalpha_to_valve_command_relation_is_causal_or_unique",
+    "generated_gas_command_is_safe_or_counterfactually_reachable"
+  ]
+}

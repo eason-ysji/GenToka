@@ -1,0 +1,21 @@
+# D-alpha-to-fuelling-command inverse task. Architecture, optimizer, loss and
+# training schedule remain the shared supervised GenToka defaults.
+
+task_revision: 0.2.0
+
+inverse_control:
+  policy_id: t5_3_dalpha_to_fuelling_command_v1
+
+data:
+  discover_shots_from_local_zarr: true
+  local_zarr_split:
+    split_manifest_path: scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.npy
+    generation_seed: null
+  frozen_split_protocol:
+    path: scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.json
+    sha256: c9b042fe476f437e1328222943e8cd42c682fa22a9163bcd70668ec1155b56c5
+  frozen_split_allow_subset: false
+  outlier_metadata_file: third_party/tokamark/src/MAST_tools/metadata/dict_outlier_metadata.yaml
+  outlier_metadata_overlay_file: scripts_mast/configs/local_tasks_def/task_5_family/manifests/outlier_overlay.v1.0.0.yaml
+  # Tasks 5-2 and 5-3 use the same gas signal and frozen split.
+  signal_stats_override_path: scripts_mast/configs/local_tasks_def/task_5-2/manifests/signal_stats.v0.4.0.json

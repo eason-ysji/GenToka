@@ -1,0 +1,89 @@
+{
+  "artifact_id": "task5_3.history_axis_transform",
+  "artifact_revision": "0.2.0",
+  "axes": {
+    "source_order.soft_x_rays_horizontal_cam_lower.18": {
+      "axis_kind": "transform_coordinate",
+      "coordinate_count": 18,
+      "cross_shot_coordinate_identity_status": "open",
+      "order": "source_order"
+    },
+    "source_order.soft_x_rays_horizontal_cam_upper.18": {
+      "axis_kind": "transform_coordinate",
+      "coordinate_count": 18,
+      "cross_shot_coordinate_identity_status": "open",
+      "order": "source_order"
+    },
+    "source_order.spectrometer_visible_filter_spectrometer_dalpha_voltage.3": {
+      "axis_kind": "transform_coordinate",
+      "coordinate_count": 3,
+      "cross_shot_coordinate_identity_status": "open",
+      "order": "source_order",
+      "source_coordinate": "spectrometer_visible/dalpha_channel"
+    },
+    "thomson.major_radius_source_order_120": {
+      "axis_kind": "transform_coordinate",
+      "coordinate_count": 120,
+      "coordinate_native_units": "m",
+      "coordinate_semantics": "major_radius",
+      "cross_shot_coordinate_value_consistency_status": "open",
+      "order": "source_order"
+    }
+  },
+  "binding_transform_map": {
+    "goal.spectrometer_visible_filter_spectrometer_dalpha_voltage": "preserve_source_order_3",
+    "state.soft_x_rays_horizontal_cam_lower": "preserve_source_order_18",
+    "state.soft_x_rays_horizontal_cam_upper": "preserve_source_order_18",
+    "state.spectrometer_visible_filter_spectrometer_dalpha_voltage": "preserve_source_order_3",
+    "state.thomson_scattering_n_e": "preserve_thomson_source_order_120",
+    "state.thomson_scattering_t_e": "preserve_thomson_source_order_120"
+  },
+  "contract_status": "dalpha_to_fuelling_command_definition",
+  "evidence": {
+    "dalpha_coordinate_shape_sample": {
+      "path": "data/tokamark_v1/23602.zarr/spectrometer_visible/dalpha_channel/.zarray",
+      "sha256": "aba354b43556dbccab6160ff4e8018a6fa4c18660eda95a0453169d1c4ff980f",
+      "scope": "sampled three-coordinate shape only"
+    },
+    "dalpha_signal_attributes_sample": {
+      "path": "data/tokamark_v1/23602.zarr/spectrometer_visible/filter_spectrometer_dalpha_voltage/.zattrs",
+      "sha256": "29f6411ec9d86e038342c00bd1119b16df7d48ea84393fb3ab1604fb00ca24ff",
+      "scope": "sampled dimensions, name and voltage units"
+    }
+  },
+  "normative": true,
+  "schema": "gentoka.inverse_control.semantic_transform_registry/v1",
+  "status": "provisional_frozen",
+  "task": {
+    "revision": "0.2.0",
+    "task_id": "task_5-3"
+  },
+  "transforms": {
+    "preserve_source_order_18": {
+      "algorithm": "Preserve exactly 18 source-order coordinates and the pre-imputation component-time mask.",
+      "component_count": 18,
+      "component_id_formula": "source_order:{index:03d}",
+      "output_axis_kind": "transform_coordinate",
+      "real_data_materialization_behavior_when_shape_or_mask_missing": "reject"
+    },
+    "preserve_source_order_3": {
+      "algorithm": "Preserve exactly three source-order D-alpha voltage coordinates and the pre-imputation component-time mask.",
+      "component_count": 3,
+      "component_id_formula": "source_order:{index:03d}",
+      "output_axis_kind": "transform_coordinate",
+      "real_data_materialization_behavior_when_shape_or_mask_missing": "reject"
+    },
+    "preserve_thomson_source_order_120": {
+      "algorithm": "Preserve exactly 120 source-order Thomson profile coordinates and the pre-imputation component-time mask.",
+      "component_count": 120,
+      "component_id_formula": "major_radius_source:{index:03d}",
+      "output_axis_kind": "transform_coordinate",
+      "real_data_materialization_behavior_when_shape_or_mask_missing": "reject"
+    }
+  },
+  "unsupported_claims": [
+    "source_order_index_is_a_cross_shot_physical_component_identity",
+    "dalpha_voltage_is_calibrated_photon_emissivity",
+    "transform_repairs_missing_or_imputed_values"
+  ]
+}

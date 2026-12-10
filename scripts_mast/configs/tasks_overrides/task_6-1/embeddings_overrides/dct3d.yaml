@@ -1,0 +1,20 @@
+embeddings:
+  mode: source
+  per_signal_overrides:
+    input:
+      summary-power_radiated: &new_scalar_input
+        encoder_name: identity
+        encoder_kwargs: {}
+      equilibrium-q95: *new_scalar_input
+      equilibrium-li: *new_scalar_input
+      equilibrium-whmd: *new_scalar_input
+      equilibrium-minor_radius: *new_scalar_input
+    output:
+      derived-disruption_soft_ttd:
+        encoder_name: identity
+        encoder_kwargs: {}
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: false

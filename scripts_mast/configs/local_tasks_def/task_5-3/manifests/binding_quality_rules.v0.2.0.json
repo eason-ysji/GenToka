@@ -1,0 +1,99 @@
+{
+  "artifact_id": "task5_3.binding_quality_rules",
+  "artifact_revision": "0.2.0",
+  "binding_rule_map": {
+    "goal.spectrometer_visible_filter_spectrometer_dalpha_voltage": "paired_dalpha_quality",
+    "history.gas_injection_total_injected": "context_trace_quality",
+    "history.gas_injection_valve_voltage": "gas_command_exact_axis_quality",
+    "history.pulse_schedule_i_plasma": "context_trace_quality",
+    "history.pulse_schedule_n_e_line": "context_trace_quality",
+    "history.summary_power_nbi": "context_trace_quality",
+    "state.soft_x_rays_horizontal_cam_lower": "source_order_diagnostic_quality",
+    "state.soft_x_rays_horizontal_cam_upper": "source_order_diagnostic_quality",
+    "state.spectrometer_visible_filter_spectrometer_dalpha_voltage": "source_order_diagnostic_quality",
+    "state.thomson_scattering_n_e": "thomson_profile_quality",
+    "state.thomson_scattering_t_e": "thomson_profile_quality",
+    "target.gas_injection_valve_voltage": "gas_command_exact_axis_quality"
+  },
+  "common_invariants": {
+    "condition_requires": [
+      "observed",
+      "quality"
+    ],
+    "imputed_value_counts_as_observed": false,
+    "mask_granularity": "component_time",
+    "presence_alignment_separate_from_quality": true,
+    "supervision_requires": [
+      "generation",
+      "observed",
+      "quality"
+    ]
+  },
+  "contract_status": "dalpha_to_fuelling_command_definition",
+  "evidence": {
+    "base_outlier_manifest": {
+      "path": "third_party/tokamark/src/MAST_tools/metadata/dict_outlier_metadata.yaml",
+      "sha256": "c6378e65ac495787c537cee51fe3278c09b07a3eba2d6a526dbc1a220d84d3f9"
+    },
+    "task5_2_exact_gas_axis": {
+      "artifact_id": "task5_2.component_axis_catalog",
+      "sha256": "bed0f4a034dbd949f99d0f0e35cc97558d0498a222e7cf5367b700d248344078",
+      "version": "0.3.0"
+    }
+  },
+  "normative": true,
+  "rules": {
+    "context_trace_quality": {
+      "component_time_rule": [
+        "source_value_is_present_and_finite_before_any_imputation",
+        "shot_signal_is_not_listed_in_outlier_manifest"
+      ],
+      "rule_id": "context_trace_quality"
+    },
+    "gas_command_exact_axis_quality": {
+      "component_time_rule": [
+        "source_value_is_present_and_finite_before_any_imputation",
+        "source_component_axis_matches_registered_exact_ordered_g1_through_g12",
+        "selected_components_are_exactly_g1_g2_g3_g4_g11_g12",
+        "shot_signal_is_not_listed_in_outlier_manifest"
+      ],
+      "inactive_all_zero_command_is_valid": true,
+      "mismatch_behavior": "mark_signal_absent",
+      "rule_id": "gas_command_exact_axis_quality"
+    },
+    "paired_dalpha_quality": {
+      "component_time_rule": [
+        "source_value_is_present_and_finite_before_any_imputation",
+        "source_order_count_is_exactly_three",
+        "component_time_mask_is_preserved",
+        "shot_signal_is_not_listed_in_outlier_manifest"
+      ],
+      "rule_id": "paired_dalpha_quality"
+    },
+    "source_order_diagnostic_quality": {
+      "component_time_rule": [
+        "source_value_is_present_and_finite_before_any_imputation",
+        "source_order_count_matches_contract",
+        "component_time_mask_is_preserved",
+        "shot_signal_is_not_listed_in_outlier_manifest"
+      ],
+      "rule_id": "source_order_diagnostic_quality"
+    },
+    "thomson_profile_quality": {
+      "component_time_rule": [
+        "source_value_is_present_and_finite_before_any_imputation",
+        "source_order_count_is_exactly_120",
+        "radial_coordinate_is_present_and_finite",
+        "component_time_mask_is_preserved",
+        "shot_signal_is_not_listed_in_outlier_manifest"
+      ],
+      "rule_id": "thomson_profile_quality"
+    }
+  },
+  "schema": "gentoka.inverse_control.binding_quality_rules/v1",
+  "status": "provisional_frozen",
+  "task": {
+    "revision": "0.2.0",
+    "task_id": "task_5-3"
+  }
+}

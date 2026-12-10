@@ -1,0 +1,144 @@
+{
+  "artifact_id": "mast.gas_valve_component_stats",
+  "artifact_revision": "0.1.0",
+  "method": {
+    "finite_only": true,
+    "imputation": "none",
+    "population_variance_ddof": 0,
+    "source_value_space": "raw_native_voltage",
+    "value_clipping": "none"
+  },
+  "schema": "gentoka.mast.component_stats/v1",
+  "signals": {
+    "gas_injection-valve_target_voltage": {
+      "accepted_exact_axis_train_shots": 9218,
+      "component_ids": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "finite_count": [
+        6708941,
+        6708941,
+        6708941,
+        6708941,
+        7440227,
+        7440227,
+        7440666,
+        6047588,
+        7440666,
+        7440666,
+        6709380,
+        6709380
+      ],
+      "mean": [
+        -0.7267658378256118,
+        -0.6972923845776569,
+        -0.689849068281957,
+        -0.7095048813260316,
+        -0.29501337803348887,
+        -0.22641435936436952,
+        0.0021037095335283158,
+        -1.1570541454551808,
+        0.0073561978981697045,
+        0.0,
+        -0.9415918108325655,
+        -0.9366148358067873
+      ],
+      "normalization_eligible": false,
+      "normalization_ineligible_components": [
+        "G10"
+      ],
+      "std": [
+        3.021794369042971,
+        3.0106011328014404,
+        3.0104250516612554,
+        3.0100024419287164,
+        1.2663579932064353,
+        1.1192282378696463,
+        0.20594713760937045,
+        2.5474932216666173,
+        0.19256701482632854,
+        0.0,
+        2.2956003014749604,
+        2.2955620418231284
+      ]
+    },
+    "gas_injection-valve_voltage": {
+      "accepted_exact_axis_train_shots": 6939,
+      "component_ids": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "finite_count": [
+        15704729,
+        15704729,
+        15702676,
+        15690724,
+        15704729,
+        15704729,
+        15697168,
+        15704729,
+        15704729,
+        15704729,
+        15704729,
+        15702285
+      ],
+      "mean": [
+        6.046748263307787,
+        8.208770975315367,
+        7.1826452557311296,
+        5.720800766798605,
+        -8.592310704275791,
+        -8.282988189192263,
+        -8.305504087485504,
+        -8.188450561589974,
+        -7.540558079500997,
+        -8.396174362397431,
+        1.9540818404111733,
+        2.0784431289447998
+      ],
+      "normalization_eligible": true,
+      "normalization_ineligible_components": [],
+      "std": [
+        50.12779789549577,
+        51.48216699392777,
+        50.72008019654994,
+        49.33464808815079,
+        21.704490846187042,
+        21.624247539686625,
+        21.313876836677935,
+        23.022099363721225,
+        23.003419431372613,
+        21.033752307024308,
+        41.08921235061982,
+        41.293524194472745
+      ]
+    }
+  },
+  "source": {
+    "data_root": "data/tokamark_v1",
+    "split": "train_shot_ids",
+    "train_shot_count": 9259,
+    "description": "Fixed native-signal statistics computed over 9,259 MAST training shots; the source cohort is distinct from the 8,963-shot benchmark training split."
+  }
+}

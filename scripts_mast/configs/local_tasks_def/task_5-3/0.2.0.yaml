@@ -1,0 +1,379 @@
+# Task 5-3 revision 0.2.0: D-alpha-to-fuelling-command inverse contract.
+#
+# Given the five task_3-2 input histories, past schedule/request traces, past
+# NBI and cumulative-gas response summaries, past selected gas-valve commands,
+# and the paired future three-channel D-alpha voltage trajectory, reconstruct
+# the future G1/G2/G3/G4/G11/G12 gas-valve command trajectories.
+#
+# This is a supervised inverse-problem definition. It does not assert causal
+# identifiability, arbitrary reference reachability, hardware dispatch, safety,
+# or closed-loop controller validity. Schedule, NBI power and cumulative gas
+# remain history context and are never future targets.
+
+task_name: task_5-3
+task_type: inverse_control
+
+inverse_control:
+  schema: gentoka.inverse_control.task_definition/v2
+  task:
+    id: task_5-3
+    revision: 0.2.0
+    family: inverse_control
+    parent_tasks:
+      - task_id: task_3-2
+        revision: null
+        config_sha256: b58b5bda7e1867fb4aee2e57ac1f9c4f9c0383731acf6685a8f8516db200235f
+
+  time:
+    anchor: t_cut
+    interval_convention: left_closed_right_open
+    tick_hz: 1000000
+    candidate_stride_s: 0.001
+    time_grid_ref:
+      artifact_id: task5_3.time_grid
+      version: 0.2.0
+      sha256: bf7dd1d466fe1f31b652d9a9504cf462ca3271f64e72afe8eb05b9069c115aee
+    windows:
+      state_history: {start_s: -0.005, end_s: 0.000}
+      control_history: {start_s: -0.005, end_s: 0.000}
+      goal: {start_s: 0.000, end_s: 0.050}
+      control_target: {start_s: 0.000, end_s: 0.050}
+    sampling:
+      alignment: nearest
+      tolerance_s: 0.000125
+      boundary: pad_missing
+    group_overrides:
+      profile_history_5ms:
+        sampling: &profile_sampling
+          alignment: nearest
+          tolerance_s: 0.0025
+          boundary: pad_missing
+      fast_diagnostic_history_5ms:
+        sampling: &fast_sampling
+          alignment: nearest
+          tolerance_s: 0.00001
+          boundary: pad_missing
+      dalpha_goal_50ms:
+        sampling: *fast_sampling
+
+  masks:
+    granularity: component_time
+    observed_mask_source: presence_and_alignment
+    quality_mask_source: binding_quality_rule
+    presence_alignment_separate: true
+    condition_requires: [observed, quality]
+    supervision_requires: [observed, quality, generation]
+    condition_generation_disjoint: true
+    inference_generation_requires_observed: false
+
+  bindings:
+    state_history:
+      - binding_id: state.thomson_scattering_t_e
+        signal: {source: thomson_scattering, name: t_e}
+        group: profile_history_5ms
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector: &thomson_axis
+          axis: thomson.major_radius_source_order_120
+          start: 0
+          stop: 120
+          order: transform_manifest
+        value_space: {native_units: eV, representation: absolute}
+        semantic_transform_ref: &history_axis_transform
+          artifact_id: task5_3.history_axis_transform
+          version: 0.2.0
+          sha256: 2b0c953b74681384a8b98070d9c4541749d90509881e1c2a07b17cf891a27b7a
+        normalization_ref: null
+        quality_rule_ref: &quality_rules
+          artifact_id: task5_3.binding_quality_rules
+          version: 0.2.0
+          sha256: f3a4f256dade41bd5a05804d9462dec677a2fd278579fd27aeb38a379b4cf84e
+
+      - binding_id: state.thomson_scattering_n_e
+        signal: {source: thomson_scattering, name: n_e}
+        group: profile_history_5ms
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector: *thomson_axis
+        value_space: {native_units: 1 / m ** 3, representation: absolute}
+        semantic_transform_ref: *history_axis_transform
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.spectrometer_visible_filter_spectrometer_dalpha_voltage
+        signal: {source: spectrometer_visible, name: filter_spectrometer_dalpha_voltage}
+        group: fast_diagnostic_history_5ms
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector: &dalpha_axis
+          axis: source_order.spectrometer_visible_filter_spectrometer_dalpha_voltage.3
+          start: 0
+          stop: 3
+          order: transform_manifest
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: *history_axis_transform
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.soft_x_rays_horizontal_cam_lower
+        signal: {source: soft_x_rays, name: horizontal_cam_lower}
+        group: fast_diagnostic_history_5ms
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector:
+          axis: source_order.soft_x_rays_horizontal_cam_lower.18
+          start: 0
+          stop: 18
+          order: transform_manifest
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: *history_axis_transform
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: state.soft_x_rays_horizontal_cam_upper
+        signal: {source: soft_x_rays, name: horizontal_cam_upper}
+        group: fast_diagnostic_history_5ms
+        goal_semantics: null
+        control_semantics: null
+        goal_operator: null
+        reachability: null
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector:
+          axis: source_order.soft_x_rays_horizontal_cam_upper.18
+          start: 0
+          stop: 18
+          order: transform_manifest
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: *history_axis_transform
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+    control_history:
+      - binding_id: history.pulse_schedule_i_plasma
+        signal: {source: pulse_schedule, name: i_plasma}
+        group: parent_control_history_5ms
+        goal_semantics: null
+        control_semantics: &request_semantics
+          control_kind: request
+          evidence_status: supported
+          intervenability_claim: command_like_candidate
+          evidence_ref: &control_evidence
+            artifact_id: task5_3.control_semantics_evidence
+            version: 0.2.0
+            sha256: c14c82ba71bd4068ca645e273c0ec383477ba84298a8c2a87e4e0c4d029d9027
+        goal_operator: null
+        reachability: null
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: A, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: history.pulse_schedule_n_e_line
+        signal: {source: pulse_schedule, name: n_e_line}
+        group: parent_control_history_5ms
+        goal_semantics: null
+        control_semantics: *request_semantics
+        goal_operator: null
+        reachability: null
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: 1 / m ** 2, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: history.summary_power_nbi
+        signal: {source: summary, name: power_nbi}
+        group: parent_control_history_5ms
+        goal_semantics: null
+        control_semantics:
+          control_kind: response_proxy
+          evidence_status: supported
+          intervenability_claim: observational_only
+          evidence_ref: *control_evidence
+        goal_operator: null
+        reachability: null
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: W, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: history.gas_injection_total_injected
+        signal: {source: gas_injection, name: total_injected}
+        group: parent_control_history_5ms
+        goal_semantics: null
+        control_semantics:
+          control_kind: response_proxy
+          evidence_status: supported
+          intervenability_claim: observational_only
+          evidence_ref: *control_evidence
+        goal_operator: null
+        reachability: null
+        axis_semantics: scalar
+        component_selector: null
+        axis_selector: null
+        value_space: {native_units: count, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+      - binding_id: history.gas_injection_valve_voltage
+        signal: {source: gas_injection, name: valve_voltage}
+        group: gas_command_history_5ms
+        goal_semantics: null
+        control_semantics: &gas_command_semantics
+          control_kind: command
+          evidence_status: candidate
+          intervenability_claim: command_like_candidate
+          evidence_ref: *control_evidence
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector: &gas_command_selector
+          axis: gas_injection.valve_voltage_fuelling_group
+          components: [G1, G2, G3, G4, G11, G12]
+          catalog_ref: &gas_component_catalog
+            artifact_id: task5_2.component_axis_catalog
+            version: 0.3.0
+            sha256: bed0f4a034dbd949f99d0f0e35cc97558d0498a222e7cf5367b700d248344078
+          evidence_ref: *gas_component_catalog
+        axis_selector: null
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: &gas_command_normalization
+          scope: adapter
+          artifact:
+            artifact_id: task5-2.signal_stats
+            version: 0.4.0
+            sha256: 9b81c0bf60cc7643c9426a8b49df119c3e29e85c4d29e64ddef7a4d46a8beec2
+        quality_rule_ref: *quality_rules
+
+    goal:
+      - binding_id: goal.spectrometer_visible_filter_spectrometer_dalpha_voltage
+        signal: {source: spectrometer_visible, name: filter_spectrometer_dalpha_voltage}
+        group: dalpha_goal_50ms
+        goal_semantics: paired_observed
+        control_semantics: null
+        goal_operator: {kind: trajectory, reference_binding_id: null}
+        reachability:
+          scope: paired_observed_support
+          out_of_domain: reject
+          domain_ref:
+            artifact_id: task5_3.paired_dalpha_domain
+            version: 0.2.0
+            sha256: 9e0a4375a63620fca8fe54a90eca65983061a8c99f16600eef9eeb5e6fd7da47
+        axis_semantics: transform_coordinate
+        component_selector: null
+        axis_selector: *dalpha_axis
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: *history_axis_transform
+        normalization_ref: null
+        quality_rule_ref: *quality_rules
+
+    control_target:
+      - binding_id: target.gas_injection_valve_voltage
+        signal: {source: gas_injection, name: valve_voltage}
+        group: gas_command_target_50ms
+        goal_semantics: null
+        control_semantics: *gas_command_semantics
+        goal_operator: null
+        reachability: null
+        axis_semantics: physical_component
+        component_selector: *gas_command_selector
+        axis_selector: null
+        value_space: {native_units: V, representation: absolute}
+        semantic_transform_ref: null
+        normalization_ref: *gas_command_normalization
+        quality_rule_ref: *quality_rules
+
+  availability:
+    requirements:
+      - requirement_id: state.parent_inputs.at_least_one_complete
+        slot: state_history
+        groups: [profile_history_5ms, fast_diagnostic_history_5ms]
+        mode: min_count
+        min_count: 1
+        min_observed_fraction: 1.0
+      - requirement_id: history.gas_command.complete
+        slot: control_history
+        groups: [gas_command_history_5ms]
+        mode: all
+        min_count: null
+        min_observed_fraction: 1.0
+      - requirement_id: goal.dalpha.complete
+        slot: goal
+        groups: [dalpha_goal_50ms]
+        mode: all
+        min_count: null
+        min_observed_fraction: 1.0
+      - requirement_id: target.gas_command.complete
+        slot: control_target
+        groups: [gas_command_target_50ms]
+        mode: all
+        min_count: null
+        min_observed_fraction: 1.0
+
+  policies:
+    - policy_id: t5_3_dalpha_to_fuelling_command_v1
+      axes:
+        goal: paired_future_dalpha_voltage_50ms
+        target: gas_valve_voltage_fuelling_groups
+        selection: exact_g1_g12_source_axis_v1
+      goal:
+        enabled_groups: [dalpha_goal_50ms]
+        required_groups: []
+      control:
+        generated_groups: [gas_command_target_50ms]
+        required_groups: [gas_command_target_50ms]
+        known_future_groups: []
+      selection:
+        required_context_groups: [gas_command_history_5ms]
+        availability_requirement_ids:
+          - state.parent_inputs.at_least_one_complete
+          - history.gas_command.complete
+          - goal.dalpha.complete
+          - target.gas_command.complete
+
+# Fetch-only physical signal inventory. Semantic roles are defined exclusively
+# by the strict inverse_control contract above.
+sources_and_signals:
+  input_name: &fetch_signals
+    - [thomson_scattering, t_e]
+    - [thomson_scattering, n_e]
+    - [spectrometer_visible, filter_spectrometer_dalpha_voltage]
+    - [soft_x_rays, horizontal_cam_lower]
+    - [soft_x_rays, horizontal_cam_upper]
+    - [pulse_schedule, i_plasma]
+    - [pulse_schedule, n_e_line]
+    - [summary, power_nbi]
+    - [gas_injection, total_injected]
+    - [gas_injection, valve_voltage]
+  actuator_name: []
+  output_name: []
+
+data_fetch:
+  signals: *fetch_signals

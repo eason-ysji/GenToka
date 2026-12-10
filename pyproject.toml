@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gentoka"
+version = "0.1.0"
+description = "GenToka conditional diffusion for multimodal tokamak data"
+readme = "README.md"
+requires-python = ">=3.11"
+license-files = ["LICENSE.md"]
+
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+]
+
+dependencies = [
+    "tokamark==0.1.0",
+    "torch>=2.6",
+    "timm>=1.0",
+    "numpy>=2.4",
+    "PyYAML>=6.0",
+    "psutil>=7.2",
+    "scipy>=1.17",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pre-commit>=3.8",
+  "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mmt*"]

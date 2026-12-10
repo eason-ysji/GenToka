@@ -1,0 +1,22 @@
+# Reuse source codecs for inherited histories, identity chunks for the paired
+# future D-alpha goal and new gas-command history, and output-only DCT tuning
+# for future gas-valve voltage. This does not introduce a model algorithm.
+
+embeddings:
+  mode: source
+  per_signal_overrides:
+    actuator:
+      spectrometer_visible-filter_spectrometer_dalpha_voltage: &goal_identity
+        encoder_name: identity
+        encoder_kwargs: {}
+      gas_injection-valve_voltage: *goal_identity
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: true
+    objective:
+      thresholds:
+        output: 0.999
+      max_budget:
+        output: 4096

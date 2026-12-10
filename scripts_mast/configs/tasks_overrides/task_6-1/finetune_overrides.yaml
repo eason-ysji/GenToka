@@ -1,0 +1,22 @@
+task_revision: 0.2.0
+
+data:
+  local_path: data/disruption
+  discover_shots_from_local_zarr: false
+  outlier_metadata_file: third_party/tokamark/src/MAST_tools/metadata/dict_outlier_metadata.yaml
+  local_zarr_split:
+    split_manifest_path: scripts_mast/configs/local_tasks_def/task_5_family/manifests/pretrain_aligned_split.v1.0.0.npy
+    generation_seed: null
+  frozen_split_allow_subset: false
+  skip_shot_on_load_failure: false
+
+preprocess:
+  valid_windows:
+    window_stride_sec: null
+
+embeddings:
+  tune_embeddings:
+    roles:
+      input: false
+      actuator: false
+      output: false
